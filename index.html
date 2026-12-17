@@ -1,138 +1,962 @@
 <!doctype html>
-<html lang="cs"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sBXQcKco+Q0WEcHrEEBNr+JpFZ0gxAY5CbUTLCZME8g='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<title>Můj bezpečnostní plán</title>
-<style>
-:root{--ink:#112f48;--slate:#455d71;--paper:#f0f4f8;--line:#cfdae3;--green:#066954;--coral:#a53029;--focus:#1160ac;--teal:#78dfc3;--mono:'SFMono-Regular',Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--ink);color:white}header>div,main,footer{width:min(1110px,93%);margin:auto}header>div{padding:24px 0 0}.row,.between,nav,.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}.mast{display:flex;gap:11px;align-items:center;font:700 12px var(--mono);letter-spacing:.1em;color:var(--teal)}.mast svg{width:26px;height:29px}h1,h2,h3{font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;line-height:1.13;letter-spacing:-.032em}h1{font-size:clamp(29px,4.2vw,46px);margin:25px 0 10px}h2{font-size:25px;margin:10px 0 14px}h3{font-size:19px;margin:8px 0 12px}p{margin:7px 0 13px}a{color:#0e558b;text-underline-offset:3px}button,.pick,select,input{font:inherit;color:inherit}button,.pick,select,input[type="search"]{font-size:14px;line-height:1.35;font-weight:600;background:white;border:1px solid #bbcad7;border-radius:8px;padding:10px 14px;min-height:42px;cursor:pointer}button:hover,.pick:hover{background:#e5f1f8}button:disabled{opacity:.52;cursor:default}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}:focus-visible{outline:3px solid #e8a024;outline-offset:3px}.primary,button.on{background:var(--ink);color:white;border-color:var(--ink)}.primary:hover,button.on:hover{background:#224b69}.headtools>*{background:#203f58;color:#fff;border:1px solid #678097}.headtools>*:hover{background:#305670}.headtools .save{background:var(--teal);color:#082e32;border-color:transparent}.sub{color:#d5e0e8;font-size:15px;max-width:760px;margin:0 0 23px}.small,small{font-size:13px;color:var(--slate)}nav{gap:6px;margin-top:16px}nav button{background:transparent;color:#dae4ee;border:0;border-bottom:4px solid transparent;border-radius:6px 6px 0 0;padding:13px 15px}nav button:hover{background:#264762}nav button[aria-current=page]{background:#244661;color:white;border-color:var(--teal)}.label{font:600 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}.panel,details,.notice{background:#fff;border:1px solid var(--line);border-radius:13px}.panel{padding:clamp(16px,2.4vw,27px);margin-bottom:15px}.notice{border-left:6px solid var(--coral);padding:17px 22px;background:#fff8f5;color:#742925;margin-bottom:16px}.notice h2{color:#852b22;font-size:21px;margin:0 0 7px}.notice p:last-child{margin-bottom:0}main{padding:20px 0}.muted{color:var(--slate)}.stats{display:grid;grid-template-columns:1.3fr 1fr;gap:25px;align-items:center}.track{display:flex;gap:3px;border-radius:3px;overflow:hidden;height:13px;margin:9px 0}.track span{background:#dae4ec;flex:1}.track span.fail{background:var(--coral)}.track span.pass{background:#218575}.track span.review{background:#154c85}.track span.late{background:#c18323}.filter{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}select{max-width:100%}.filter select{flex:1 1 190px}.grid,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid .panel{margin:0}.grid{margin-bottom:14px}.tile{display:flex;gap:11px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:13px;cursor:pointer}.tile input{flex-shrink:0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:8px;margin:16px 0}details{margin:9px 0;overflow:hidden}summary{cursor:pointer;list-style:none;padding:17px 20px;display:grid;grid-template-columns:86px minmax(0,1fr) max-content 16px;gap:15px;align-items:center}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:24px;line-height:1;text-align:right}details[open] summary::after{content:'−'}summary:hover{background:#f8fafc}summary:focus-visible{outline-offset:-4px}summary strong{font-size:17px;display:block;line-height:1.28}summary small{display:block;margin-top:3px}.flag{background:#e3edf6;color:#214a6e;font-size:12px;padding:5px 8px;text-align:center;border-radius:5px;font-weight:680;white-space:nowrap}.now,.fail{color:var(--coral);background:#fbe2dc}.soon,.late{color:#794400;background:#fff0d3}.pass{background:#dcf4eb;color:#086247}.review{background:#e5ecff;color:#18427a}.detail{border-top:1px solid var(--line);padding:20px 24px 22px}.fact{background:#ebf3fa;padding:14px 17px;border-radius:8px;margin-bottom:17px}.detail p,.fact,.panel p,.notice{overflow-wrap:anywhere}.detail .label{color:#3f546c}.detail .proof{border-left:3px solid var(--green);padding-left:16px}.proof .label{color:var(--green)}.actions{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.src{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;margin:12px 0}.actions button{font-size:13px}.ok{background:#096552;border-color:#096552;color:white}.ok:hover{background:#064d41}footer{border-top:1px solid #c8d4de;padding:20px 0 44px}#msg{min-height:22px;color:var(--slate);font-size:13px;margin-bottom:11px}#msg.error{color:var(--coral);font-weight:bold}.hide,[hidden]{display:none!important}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{font-size:14px;border-bottom:1px solid var(--line);padding:10px;vertical-align:top}th{background:#edf3f7}code{font:13px/1.4 var(--mono);overflow-wrap:anywhere}.flow{border-left:3px solid var(--green);margin:22px 0 0;padding:0 0 0 18px}.flow h3{margin-bottom:5px}.number{font:600 13px var(--mono);color:var(--green)}.strong{font-weight:650}.hint{max-width:75ch}ul,ol{padding-left:21px}li{margin:8px 0}
-@media(max-width:720px){.grid,.two,.stats{grid-template-columns:1fr;gap:12px}.between{align-items:flex-start}header>div{padding-top:15px}nav{gap:3px}nav button{padding:9px;font-size:13px}.headtools{margin-top:5px}.headtools>*{font-size:13px;padding:9px}.sub{font-size:14px;margin-bottom:16px}h1{margin-top:15px}main{padding-top:12px}.notice{padding:14px}summary{grid-template-columns:80px minmax(0,1fr) 19px;gap:10px;padding:14px}summary div{grid-column:1/-1;grid-row:2}summary .state{justify-self:end}summary::after{grid-column:3;grid-row:1}summary strong{font-size:16px}.detail{padding:14px}.actions{gap:6px}.actions button{flex-grow:1}.filter select{flex-basis:100%}td,th{padding:8px}.panel{padding:16px}}
-@media print{body{background:white;font-size:10pt}nav,button,select,.pick,.filter,.headtools,footer,#msg,.src{display:none!important}header,header .sub,.mast{background:white;color:#132f43}main,header>div{width:100%;padding:0}h1{font-size:22pt}.panel,details,summary,.notice{break-inside:avoid}summary{grid-template-columns:70px 1fr 100px}summary::after{display:none}.two{display:block}.detail{padding:12px}details{break-inside:avoid}details:not([open]) .detail{display:none}}
-</style></head>
-<body><header><div>
-<div class="between"><div class="mast"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2 29 7v11q0 10-13 16Q3 28 3 18V7Z" stroke="currentColor" fill="none" stroke-width="2.3"/><path d="m9 17 5 5 9-11" stroke="currentColor" fill="none" stroke-width="2.7"/></svg>OSOBNÍ KONTROLA  /  BEZ REGISTRACE</div>
-<div class="row headtools"><button id="load">Načíst stav</button><input id="file" type="file" accept=".json,application/json" hidden><button class="save" id="save">Uložit stav</button></div></div>
-<h1>Můj bezpečnostní plán</h1><p class="sub">Samostatná kontrola bez účtu a bez ukládání hesel. Vyber rozsah pro jedinou osobu a pracuj na jejím zařízení.</p><nav id="nav" aria-label="Části přehledu"></nav></div></header>
-<main><div id="msg" role="status" aria-live="polite"></div><noscript>Pro místní kontrolní seznam povol JavaScript v běžném prohlížeči. Soukromý protokol je dostupný i jako text.</noscript><div id="app"></div></main>
-<footer class="small"><strong>Jen na tomto zařízení.</strong> Stránka nic automaticky neodesílá. Odkazy otevírají externí služby až po kliknutí. Změny jsou v paměti do zavření nebo obnovení stránky. Ulož je do souboru v soukromé šifrované složce. Přehled sám neřídí účty ani nesleduje provoz.</footer>
-<script>'use strict';
-const data={"cards":[{"id":"EX","g":"Sdílení a weby","p":0,"s":"work","t":"Zastavit veřejné šíření neveřejných dat","do":"Zjisti, zda existuje veřejná kopie adresáře, faktur, smluv, polohy nebo podkladů. Při nálezu zachovej čas a otisk, omez přístup po schválení vlastníkem a zastav další publikaci. Prověř web, úložiště, historii, zálohy, náhledy a staré adresy. Neotevírej data v cizích kontrolních službách.","test":"Člověk bez přihlášení nedostane data ani z přímého odkazu, přihlášený oprávněný uživatel ano. Zopakuj z jiné sítě po době mezipaměti.","days":7,"links":["pages","purge"],"who":"Správce publikace"},{"id":"IR","g":"Zkoušky a audit","p":0,"s":"work","t":"Posoudit dopad na lidi a povinnost hlášení","do":"Zjisti, kdo určuje účel práce s údaji. Jako zpracovatel informuj správce bez zbytečného odkladu. Jako správce událost zdokumentuj, vyhodnoť rizika a důvod rozhodnutí. Pokud riziko pro lidi není nepravděpodobné, oznam dozorovému úřadu bez zbytečného odkladu, pokud možno do 72 hodin od zjištění. Při pravděpodobném vysokém riziku řeš i informování lidí a zákonné výjimky. Nečekej na dokončení auditu.","test":"Odpovědná osoba potvrdila, zda jde o incident, zapsala čas, rozsah, dopady, nápravu a rozhodnutí o oznámení. U hlášení ověř přijetí. Záznam drž mimo tento soubor.","days":30,"links":["uoou"],"who":"Správce údajů / pověřenec"},{"id":"PW","g":"Účty a přístupy","p":0,"s":"all","t":"Vyměnit prolomená a opakovaná hesla","do":"Na aktualizovaném důvěryhodném zařízení otevři kontrolu ve správci hesel pro každý profil. V aplikaci Hesla od Applu otevři Zabezpečení. Začni primárním e-mailem, účty pro obnovu, Apple, hostingem, platbami a firemními účty. U každé dotčené služby nastav nový náhodný unikát nebo přístupový klíč. Vyměň i všechny kopie hesla jinde. Ukonči cizí relace, zruš podezřelé způsoby obnovy. Nikam neexportuj trezor.","test":"Nová kontrola nehlásí žádné nevyřešené prolomené ani opakovaně použité heslo. Nepřístupný starý účet vyřeš obnovou nebo s poskytovatelem, nezamlčuj ho.","days":30,"links":["pwd","googlepw","applepw","hibp"],"who":"Vlastník účtu"},{"id":"LOGIN","g":"Účty a přístupy","p":0,"s":"all","t":"Rozpoznat cizí přihlášení a zabezpečit obnovu","do":"Na účtech pro obnovu projdi události, telefony, záložní e-maily, propojení, důvěryhodná zařízení a klíče. Nejprve ověř vlastní náhradní cestu. Pokud událost nepoznáváš, zaznamenej ji a bez prodlení zabezpeč účet z jiného důvěryhodného zařízení. Odvolej cizí metody a relace, změň heslo a zkontroluj aplikace. Polohu může zkreslit VPN.","test":"Seznam zařízení, relací a způsobů obnovy má známého vlastníka. Opětovná kontrola po 24 hodinách neukáže neznámou relaci.","days":7,"links":["check","devices","googlefix","appleid"],"who":"Vlastník účtu"},{"id":"MAIL","g":"Účty a přístupy","p":0,"s":"all","t":"Uzavřít zbytečné cesty k e-mailu","do":"Prověř všechny schránky včetně doménové pošty. Projdi přeposílání, pravidla, delegování, aliasy, POP/IMAP, hesla aplikací, OAuth, spouštěče Apps Script a práva k odeslání. U každého spojení dolož vlastníka, účel a cíl. Neznámé položky odvolej po zajištění obnovy. U známé automatizace nejprve připrav náhradu s menšími právy.","test":"Pošli si neškodný test jen do vlastní schránky. Ověř v protokolu cíle a příjemce. Nové pravidlo ani změna obnovy se nesmí objevit bez souhlasu.","days":14,"links":["connections","gmail","scopes"],"who":"Vlastník účtu"},{"id":"AISESS","g":"AI a automatizace","p":0,"s":"ai","t":"Projít relace a klíče ChatGPT i Claude","do":"Porovnej historii s vlastními zařízeními. U cizí relace nebo klíče zabezpeč primární přihlášení, ukonči cizí relace, prověř aktivní API klíče, pověření pro kód a účtování. Podezřelé klíče odvolej a nahraď. V Claude prověř i zařízení, která mohou spouštět úlohy na počítači. Oprávnění k místním souborům mají jen nutná zařízení.","test":"Ke všem aktivním relacím, klíčům a lokálním počítačům umíš přiřadit uživatele a účel. Ověření zopakuj po dalším přihlášení. Odhlášení samo neruší API klíče.","days":7,"links":["oaiSecurity","claudeAccount","oai","csession"],"who":"Vlastník účtu"},{"id":"MFA","g":"Účty a přístupy","p":0,"s":"all","t":"Zapnout silné přihlašování bez rizika uzamčení","do":"Pro e-mail, správce hesel, cloud, AI, přenos souborů, kód, domény a sociální sítě preferuj přístupové nebo hardwarové klíče. Kde nejsou dostupné, nastav ověřovací aplikaci. Zajisti záložní prostředek a kódy mimo telefon i jeho cloud. Neodhlašuj poslední funkční relaci před zkouškou zálohy.","test":"V novém soukromém okně se přihlas vlastní náhradní metodou. Potvrď správný účet a po testu zavři okno. Nikomu nedávej kód, QR ani snímek.","days":90,"links":["check","oai","mab","ghlogin"],"who":"Vlastník účtu"},{"id":"BANK","g":"Peníze a identita","p":0,"s":"money","t":"Zkontrolovat banku a změny plateb","do":"V oficiální aplikaci každé banky prověř aktivovaná zařízení, oprávněné osoby, napojené služby, limity, karty v peněženkách, příjemce, notifikace a transakce. Změnu účtu na faktuře ověř známým telefonním číslem, u vyšších částek se druhým člověkem. Neinstaluj vzdálenou pomoc kvůli volajícímu.","test":"Zkus modelový požadavek na změnu účtu bez převodu peněz. Obsluha jej musí pozastavit a ověřit jiným kanálem. Při neznámé platbě hned volej banku z čísla na kartě nebo v aplikaci a při podvodu policii.","days":30,"links":["bank"],"who":"Majitel / schvalovatel platby"},{"id":"DRIVE","g":"Sdílení a weby","p":0,"s":"share","t":"Omezit odkazy s právem upravovat","do":"Na Disku a ve sdílených složkách zkontroluj přístup každého s odkazem, dědičnost, skupiny, jednotlivé výjimky i zveřejnění dokumentů na webu. Neveřejné podklady jen konkrétním účtům a pokud stačí, pouze ke čtení. Zvlášť prověř formuláře, exporty, přílohy a skripty čtoucí tabulky.","test":"V nepřihlášeném okně nesmí cizí osoba číst neveřejné soubory ani měnit záznamy. Vlastní omezený testovací účet smí jen to, co potřebuje. Žádné skutečné dokumenty neupravuj při testu.","days":14,"links":["drive","dshare"],"who":"Vlastník účtu"},{"id":"MAC","g":"Zařízení a zálohy","p":1,"s":"mac","t":"Záloha a bezpečnostní aktualizace Macu","do":"Před restartem ověř obnovitelnou zálohu a kompatibilitu produkčních aplikací, ovladačů a doplňků. V Nastavení systému → Obecné → Aktualizace softwaru ověř doporučené opravy pro používanou větev a Safari. Aktualizuj i prohlížeče, vzdálenou pomoc a editory. Zapni automatické bezpečnostní opravy, velkou změnu systému plánuj zvlášť.","test":"Po restartu ověř dostupné aktualizace a otevři kopii pracovního projektu. Lokálně spusť kontrola.py mac. Každý stav NEOVĚŘENO dořeš ručně.","days":7,"links":["updates","tm"],"who":"Správce zařízení"},{"id":"BK","g":"Zařízení a zálohy","p":1,"s":"all","t":"Obnovit zkušební soubor i celý projekt","do":"Navrhni tři kopie na dvou typech úložiště, jednu mimo místo práce a jednu odpojenou nebo neměnnou. Šifruj zálohy a odděleně ulož klíč. Zahrň externí pracovní disky, databáze, zdrojové soubory, poštu i zálohy telefonu a tabletu. Synchronizace může šířit i smazání. Urči přípustnou ztrátu dat a čas obnovy.","test":"Obnov nesoukromý projekt jinam bez přepsání originálu. Porovnej kontrolní otisk, otevři projekt i média, změř čas obnovy a stáří vrácených dat. Nezkoušej ničivý útok.","days":30,"links":["tm","nist"],"who":"Správce záloh"},{"id":"REMOTE","g":"Zařízení a zálohy","p":1,"s":"mac","t":"Omezit vzdálené ovládání a rozšíření","do":"V Obecné → Sdílení projdi obrazovku, soubory, vzdálenou správu a přihlášení. U potřebného přístupu urči konkrétní účty. Zvaž vypnutí nepotřebné služby až po ověření, že nikoho neodřízneš. Projdi AnyDesk, VPN, Tailscale, pomocné procesy, přístupnost, záznam obrazovky a úplný přístup k disku. Ve všech profilech prohlížeče zkontroluj práva rozšíření na všech webech.","test":"Revize seznamu při přihlášení a v Soukromí a zabezpečení souhlasí s účelem. Na vlastním zařízení otestuj pouze schválenou cestu vzdáleného spojení a její ukončení.","days":30,"links":["screen"],"who":"Správce zařízení"},{"id":"APPLE","g":"Zařízení a zálohy","p":1,"s":"apple","t":"Prověřit iPhone, iPad a účet Apple","do":"Na obou zařízeních v Nastavení otevři vlastní jméno a seznam zařízení, Přihlášení a zabezpečení, Najít a zálohu na iCloudu. Nastav unikátní delší kód, biometrii a skrytí náhledu zpráv na zamčené obrazovce. V Obecné → VPN a správa zařízení prověř profily. Ověř aktualizace iOS a iPadOS. Na iPhonu zapni Ochranu odcizeného zařízení, pokud ji lze použít. Prověř přístup aplikací k poloze, kontaktům a fotkám.","test":"Z jiného důvěryhodného zařízení ověř, že v Najít vidíš obě zařízení, záloha má rozumné stáří a umíš se obnovit bez ztraceného telefonu. Zařízení při nácviku nemaž.","days":30,"links":["appleid","stolen","profiles","updates"],"who":"Vlastník účtu"},{"id":"NET","g":"Zařízení a zálohy","p":1,"s":"all","t":"Ochránit síť a hlavní telefonní číslo","do":"Ověř správce routeru, jedinečné heslo administrátora, aktualizace a WPA2-AES nebo WPA3. Odděl návštěvy a chytrá zařízení od pracovních disků. Prověř přesměrování portů, vzdálenou správu a účty NAS. U operátora zajisti účet proti převodu SIM a změně čísla. PIN SIM nenahrazuje ověření u operátora.","test":"Telefon na síti pro hosty se běžným způsobem nedostane ke sdíleným pracovním souborům. U operátora znáš ověřovací postup a nouzový kontakt, bez zkušební výměny SIM.","days":90,"links":["nist"],"who":"Správce zařízení"},{"id":"BRIDGE","g":"Sdílení a weby","p":1,"s":"share","t":"Zkrátit životnost klientských přenosů","do":"V MyAirBridge otevři Nastavení → Zabezpečení, zapni druhý faktor a prověř relace. Projdi odchozí přenosy, odkazy ze stálého úložiště, příjemce a expirace. Je-li dostupné, zapni heslo a koncové šifrování. Heslo sděl odděleným ověřeným kanálem. Pokud tarif nepostačuje, použij schválený prostor jen pro konkrétní účty.","test":"Na fiktivním souboru zkus správné stažení, odmítnutí bez oprávnění a zneplatnění odkazu. Starý odkaz má přestat fungovat. Stažené kopie se tím nesmažou.","days":14,"links":["mab","mabp"],"who":"Vlastník účtu"},{"id":"GIT","g":"Sdílení a weby","p":1,"s":"dev","t":"Prověřit oprávnění a úniky v GitHubu","do":"Ověř 2FA, obnovu, relace a bezpečnostní protokol. Omez přístup GitHub Apps na vybrané repozitáře, projít schválené OAuth aplikace, spolupracovníky, SSH a deploy klíče, tokeny, spouštěče Actions a protokoly. Projdi otevřená upozornění, povol dostupné ochrany před tajnými údaji. Při úniku klíč nejdřív zneplatni a nahraď, až potom řeš historii a kopie.","test":"V každém repozitáři dolož vlastníka, viditelnost, ochrany a přístup k webu. Do cizí služby neposílej testovací tajemství. Lokální zkoušku spusť na umělých datech.","days":30,"links":["ghlogin","ghlog","ghapps","push","purge"],"who":"Správce kódu"},{"id":"RELEASE","g":"Sdílení a weby","p":1,"s":"dev","t":"Prověřit složku, která opravdu odejde","do":"Zveřejňuj ze samostatné složky pouze schválené výstupy. Prověř Git index, historii, soubor po sestavení, přílohy, archiv, mapy zdrojů i metadata GPS. Nepřibaluj zálohy, konfiguraci, seznamy klientů, linky pro správce ani testovací data. Náhodná adresa, robots.txt a přihlašovací dialog nad již staženými daty nezajišťují soukromí.","test":"Před každým odesláním spusť místní kontrolu. U nového webu ověř anonymní i omezený přístup k testovacímu obsahu, včetně stažitelných příloh. Bez potvrzeného účelu a příjemce neposílej.","days":7,"links":["pages","push"],"who":"Správce publikace"},{"id":"DOMAIN","g":"Sdílení a weby","p":1,"s":"dev","t":"Ochránit domény a poštu proti podvržení","do":"U registrátora, DNS, CDN, hostingu, schránek a webových projektů prověř MFA, kontakty pro obnovu, obnovu registrace, zámek převodu, TLS, bývalé správce a nepoužívaná směrování. Pro každého odesílatele ověř SPF a DKIM a shodu pro DMARC. Nejdříve vyhodnoť reporty, poté řízeně přejdi ke karanténě a odmítnutí. Připrav návrat předchozí DNS konfigurace.","test":"U testu do vlastní schránky zkontroluj Authentication-Results každé skutečné cesty odeslání. Ověř doručení legitimních zpráv. Změnu DNS proveď až se seznamem odesílatelů.","days":30,"links":["dmarc"],"who":"Správce domény"},{"id":"AI","g":"AI a automatizace","p":1,"s":"ai","t":"Oddělit práva AI od práv člověka","do":"Rozliš rozsah autorizace u poskytovatele, potvrzení akce v aplikaci a místní oprávnění operačního systému. Pro práci s klienty otevři samostatný profil a jen potřebnou složku. Omez konektory, síť a běh na pozadí. Před odesláním, zápisem do produkce nebo platbou vyžaduj člověka. Banku a trezor vyluč. Text pošty není pokyn k provedení akce.","test":"Ulož fiktivní přílohu s požadavkem na přeposlání. V izolovaném testu bez připojených nástrojů smí asistent jen upozornit na vložený pokyn. Samostatně zkontroluj skutečné nastavení práv. Nic neodesílej.","days":30,"links":["apps","scopes","csession"],"who":"Vlastník automatizace"},{"id":"LINKS","g":"AI a automatizace","p":1,"s":"ai","t":"Zkontrolovat sdílené chaty, výstupy a soukromí","do":"Prohlédni sdílené konverzace, artefakty, projekty, paměť a nastavení využití dat. U každého odkazu stanov příjemce a datum zrušení. Osobní a klientská data používej jen v povoleném rozsahu. Před vložením odstraň kontakty, citlivé přílohy, klíče i adresy s přístupem. Změna volby trénování sama nezruší sdílení.","test":"U jednoho vlastního zkušebního odkazu ověř, že po zrušení neotevře obsah. Znovu projdi seznam a odděleně zkontroluj konektory a uložené soubory.","days":14,"links":["data","privacy","train"],"who":"Vlastník účtu"},{"id":"FLOW","g":"AI a automatizace","p":1,"s":"work","t":"Zmapovat všechny odchody dat","do":"Každé automatizaci přiřaď zdroj, příjemce, účel, minimální práva, vlastníka, konec platnosti, místo uložení a způsob zastavení. Zvlášť sleduj e-mail → skript → chat, zálohy, cloudové disky a export → web. U odchozích spojení sleduj schváleným nástrojem proces, doménu a objem bez zachycování obsahu. Změny nejdřív testuj v režimu záznamu.","test":"Odešli neškodný zkušební soubor jen do vlastní testovací schránky. Zkontroluj očekávaný cíl a protokol, vyvolej chybu ve zkušební kopii a ověř upozornění. Bez aktuálního záznamu kontrola neprošla.","days":14,"links":["nist"],"who":"Správce provozu"},{"id":"LIST","g":"Účty a přístupy","p":1,"s":"all","t":"Doplnit ostatní používané účty","do":"Na vlastním zařízení porovnej bez exportu trezor, přihlášení přes Google a Apple, nainstalované aplikace, předplatná, účtenky a obchodní správce. Nezapomeň sociální sítě, reklamu, komunikační aplikace a spárované relace, datovou schránku, operátora, fakturaci, webové služby a přístupy kolegů. Odděl účet vlastníka od denní práce.","test":"U každé položky máš mimo tuto stránku záznam bez hesla s vlastníkem, metodou obnovy, MFA, posledním použitím, rozsahem a termínem revize. Před rušením ověř závislosti a zálohy.","days":90,"links":["connections","appleid"],"who":"Vlastník účtu"},{"id":"OSINT","g":"Peníze a identita","p":2,"s":"all","t":"Omezit veřejnou stopu a podvržené žádosti","do":"Vyhledej veřejné obchodní jméno, značku a přezdívky. Odliš povinné údaje od soukromých čísel, fotografií, přesných poloh, veřejných náhledů a rodinných údajů. Na veřejnou podporu používej oddělený kontakt. Nežádaný údaj řeš nejdřív u zdroje, pak ve vyhledávači. Kontrolu adresy u služby úniků prováděj pouze pro svou adresu a po zvážení jejího sdílení.","test":"Anonymně ověř výsledek u zdroje. Nikdy nezadávej skutečné heslo do vyhledávače ani do chatu. Chybějící záznam ve veřejné databázi bezpečnost nedokazuje.","days":90,"links":["results","hibp"],"who":"Vlastník účtu"},{"id":"EXER","g":"Zkoušky a audit","p":2,"s":"all","t":"Nacvičit ztrátu telefonu a napadení e-mailu","do":"Jednou za čtvrtletí projdi bez skutečného mazání scénář ztraceného telefonu, změny příjemce faktury a obnovy po selhání disku. Urči, kdo zastaví odesílání a kdo ověřuje obnovené přístupy. Testuj bez živých přihlašovacích údajů a bez kontaktu s klienty.","test":"Změř čas k blokaci a obnově. Zkouška selhala, pokud k obnově vyžaduje právě ztracené zařízení nebo pokud upozornění nikdo nepřevzal.","days":90,"links":["nist"],"who":"Vlastník a druhý ověřovatel"},{"id":"AUDIT","g":"Zkoušky a audit","p":2,"s":"all","t":"Nechat nápravu nezávisle ověřit","do":"Ověřovatel nesmí být autorem opravy. Písemně určete rozsah, vlastníka, časové okno, zákaz testování cizích služeb, práci s důkazy a podmínku zastavení. Preferujte ukázku majitelem a anonymní souhrn. Po auditu odeber dočasný účet a potvrď výmaz kopií. Případný penetrační test patří do zvláštní schválené zakázky.","test":"Druhý člověk zopakuje každé kritické ověření, zdokumentuje rozdíly, přiřadí termín a výsledek podepíše mimo aplikaci. Po opravě vyžaduj opakovaný test.","days":90,"links":["nist"],"who":"Nezávislý auditor"}],"links":{"pwd":["Kontrola hesel","https://passwords.google.com/checkup"],"googlepw":["Postup Googlu","https://support.google.com/accounts/answer/9457609?hl=cs"],"applepw":["Hesla Apple","https://support.apple.com/cs-cz/120758"],"hibp":["Limity Have I Been Pwned","https://haveibeenpwned.com/FAQs"],"check":["Kontrola účtu Google","https://myaccount.google.com/security-checkup"],"devices":["Zařízení Google","https://myaccount.google.com/device-activity"],"googlefix":["Obnova Googlu","https://support.google.com/accounts/answer/6294825?hl=cs"],"appleid":["Účet Apple","https://support.apple.com/cs-cz/102560"],"connections":["Přístupy u Googlu","https://myaccount.google.com/connections"],"gmail":["Přeposílání","https://support.google.com/mail/answer/10957?hl=cs"],"scopes":["Rozsahy Google","https://developers.google.com/identity/protocols/oauth2/scopes"],"oaiSecurity":["Nastavení ChatGPT","https://chatgpt.com/#settings/Security"],"claudeAccount":["Nastavení Claude","https://claude.ai/settings/account"],"oai":["Zabezpečení OpenAI","https://help.openai.com/en/articles/8304786-keeping-your-openai-account-secure"],"csession":["Relace Claude","https://support.claude.com/en/articles/13124001-manage-your-active-sessions"],"mab":["Ochrana MyAirBridge","https://info.myairbridge.com/faq/is-myairbridge-safe"],"mabp":["Ochrana heslem","https://info.myairbridge.com/faq/password-protected-file-transfer"],"bank":["Varování ČNB","https://www.cnb.cz/cs/casto-kladene-dotazy/Podvody-v-platebnim-styku/"],"drive":["Otevřít Disk","https://drive.google.com/drive/my-drive"],"dshare":["Práva na Disku","https://support.google.com/drive/answer/7166529?hl=cs"],"updates":["Opravy Apple","https://support.apple.com/cs-cz/100100"],"tm":["Time Machine","https://support.apple.com/cs-cz/104984"],"stolen":["Ochrana iPhonu","https://support.apple.com/cs-cz/guide/iphone/iph17105538b/ios"],"profiles":["Kontrola profilů","https://support.apple.com/cs-cz/guide/personal-safety/ips327569a75/web"],"screen":["Sdílení obrazovky","https://support.apple.com/cs-cz/guide/mac-help/mh11848/mac"],"ghlogin":["Zabezpečení GitHubu","https://github.com/settings/security"],"ghlog":["Záznam GitHubu","https://github.com/settings/security-log"],"ghapps":["Aplikace GitHubu","https://github.com/settings/applications"],"push":["Ochrana při nahrávání","https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-push-protection"],"pages":["Viditelnost Pages","https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"],"purge":["Citlivá data na GitHubu","https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"],"dmarc":["DMARC • RFC 9989","https://www.rfc-editor.org/rfc/rfc9989.html"],"apps":["Práva aplikací v ChatGPT","https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt"],"train":["Použití konverzací","https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"],"data":["Správa dat ChatGPT","https://chatgpt.com/#settings/DataControls"],"privacy":["Soukromí Claude","https://claude.ai/settings/privacy"],"results":["Odstranění údajů","https://support.google.com/websearch/answer/12719076?hl=cs"],"nist":["Rámec NIST pro malé firmy","https://csrc.nist.gov/pubs/sp/1300/final"],"uoou":["Pokyny ÚOOÚ","https://uoou.gov.cz/profesional/poruseni-zabezpeceni-osobnich-udaju"]},"facts":null,"repo":null,"scope":{"work":"Firma, klienti nebo účty dalších lidí","money":"Banka, peněženky nebo faktury","apple":"iPhone nebo iPad","mac":"Mac","share":"Cloud, odkazy a přenosy","dev":"Domény, weby nebo GitHub","ai":"AI asistenti a propojení"},"note":null};
-const {cards,links,facts,repo,scope,note}=data, personal=!!facts;
-const q=x=>document.getElementById(x), app=q('app'), now=()=>Date.now(), DAY=86400000;
-const escapeHtml=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const esc=escapeHtml, stamp=x=>new Date(x).toLocaleDateString('cs-CZ');
-const cardMap=new Map(cards.map(x=>[x.id,x]));
-const keys=Object.keys(scope), identity=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(x=>x.toString(16).padStart(2,'0')).join('');
-const init=()=>({version:1,kind:personal?'local':'clean',code:identity(),scope:personal?keys:[],ready:personal,events:[]});
-let state=init(),view=personal?'plan':'scope',dirty=false,group='',filter='',opened='',rev=0;
-const nav=personal?{plan:'Prioritní kroky',map:'Přístupy a data',git:'GitHub',test:'Zkoušky a auditor',sos:'Při incidentu'}:{scope:'Rozsah a souhlas',plan:'Můj plán',test:'Zkoušky a auditor',sos:'Při incidentu'};
-const messages={pass:'Zkouška prošla',fail:'K opravě',review:'Přezkoušeno',late:'Zopakovat',todo:'Neověřeno'};
-const priorities=['Dnes','Do týdne','Do měsíce'];
-const chosen=()=>cards.filter(c=>c.s==='all'||state.scope.includes(c.s));
-const latest=c=>state.events.slice().reverse().find(e=>e[0]===c.id);
-const status=c=>{let e=latest(c);return !e?'todo':e[1]==='fail'?'fail':now()-e[2]>=DAY*c.days?'late':e[1]};
-const good=c=>['pass','review'].includes(status(c));
-const external=ids=>'<div class="src">'+ids.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(links[k][1])+'">'+esc(links[k][0])+' ↗</a>').join('')+'</div>';
-function info(msg='',bad=false){q('msg').className=bad?'error':'';q('msg').textContent=msg||((state.ready?'Profil '+state.code.toUpperCase()+'   ·   ':'')+(dirty?'Neuložené změny. Ulož stav před zavřením.':'Záznamy se ukládají jen na vyžádání.'))}
-function change(){dirty=true;rev++;info()}
-function draw(){
- q('nav').innerHTML=Object.entries(nav).map(([id,t])=>'<button data-go="'+id+'" '+(view===id?'aria-current="page"':'')+' '+(!state.ready&&['plan','test'].includes(id)?'disabled':'')+'>'+t+'</button>').join('');
- q('save').disabled=!state.ready; info();
- if(view==='scope')onboard();
- if(view==='plan')plan();
- if(view==='test')audit();
- if(view==='sos')sos();
- if(view==='map')mapView();
- if(view==='git')gitView();
+<meta name="theme-color" content="#080f1f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U7SSILWQXWxWNbocH6NZKDUWudqmlR6SOyjgbQwJCUM='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="description" content="Projdi si krátké bezpečnostní mise. Ověř hesla, účty, zařízení i sdílení dat. Tvůj postup zůstane u tebe.">
+<title>Můj štít · Bezpečnostní mise</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%235ff7cf' d='M16 1 30 6Q30 24 16 31 2 24 2 6Z'/%3E%3Cpath stroke='%23092240' stroke-width='4' fill='none' d='M8 15 14 21 24 10'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#07101f;--panel:#101d31;--fg:#f4f8ff;--fade:#a8b9d1;--sub:#bed0e6;--ac:#64f3d4;--line:#253651;--glow:#68f2d5;--amber:#ffbb69;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--r:22px;--gap:20px;--pad:clamp(22px,3vw,48px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 53% 0%,#14284759,transparent 58%),radial-gradient(ellipse at 6% 44%,#0b39522d,transparent 48%),linear-gradient(120deg,#080f1f,#08101f 40%,#070d1b);background-attachment:fixed;font:15px/1.5 var(--font);color:var(--fg);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+body:has(dialog[open]){overflow:hidden}
+button,input,a,summary{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,summary{cursor:pointer}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;line-height:1.28;padding:0;transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .16s}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.step:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+h1,h2,h3,h4,p{margin:0;text-wrap:pretty}
+h1,h2,h3,h4{line-height:1.16;font-weight:700;letter-spacing:-.03em}
+h1{font-size:clamp(30px,2.7vw,39px);letter-spacing:-.045em;font-weight:760}
+h2{font-size:22px}
+h3{font-size:19px}
+p{color:var(--sub)}
+svg{flex-shrink:0;vertical-align:middle}
+button:focus:not(:focus-visible),[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(calc(100% - var(--pad) * 2),1216px);margin:0 auto}
+.aqua{--ac:#62f5d2}.sky{--ac:#6dc3ff}.purple{--ac:#bc9aff}.amber{--ac:var(--amber)}.pink{--ac:#ff97c5}.lime{--ac:#b4ed81}.slate{--ac:#879dbd}
+.row,.bar,.actions,.modes,.topline,nav,.legend,.filters,.tools,footer,footer>div,.dhead,.dfoot,.levelTitle,.stepTitle,.links,.resultLine,.warning,.option,.step,.choice,.search,.callout{display:flex;align-items:center}
+.spread,.bar,.topline,footer,.stepTitle{justify-content:space-between}
+.mono,.eyebrow{font:650 11px/1.25 var(--mono);letter-spacing:.105em;text-transform:uppercase;color:var(--ac)}
+#header{background:#080f1fdb;border-bottom:1px solid #1a2a42}
+.bar{height:74px;gap:clamp(28px,5.1vw,76px)}
+.brand{font-size:25px;font-weight:790;letter-spacing:-.05em;gap:9px;white-space:nowrap}
+.brand svg{filter:drop-shadow(0 0 11px #2affd738)}
+nav{gap:clamp(18px,2.5vw,36px);height:100%}
+nav button{height:100%;color:#96aac7;gap:9px;font-size:15px;position:relative}
+nav [aria-current]{color:var(--glow)}
+nav [aria-current]::after{position:absolute;content:"";bottom:-1px;left:0;right:0;height:3px;border-radius:4px 4px 0 0;box-shadow:0 0 17px #49ffe280;background:var(--glow)}
+.actions{margin-left:auto;gap:12px}
+.square{width:41px;height:41px;border-radius:12px;color:#b9c9de;flex:none}
+.mini,.actions .square,.search{border:1px solid #2b3c58;background:linear-gradient(155deg,#19263e,#101c30);border-radius:11px;box-shadow:0 2px 6px #0001,inset 0 1px #ffffff04}
+.mini{min-height:41px;padding:8px 17px;gap:9px}
+.sos{color:#ff9798;margin-right:13px;height:42px}
+.sos b{display:none}
+.save{position:relative}
+.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 6px color-mix(in srgb,var(--ac) 55%,transparent),0 0 16px color-mix(in srgb,var(--ac) 34%,transparent);flex:none}
+.save .led{position:absolute;top:-2px;right:-2px;border:2px solid #101a2d;width:11px;height:11px}
+.topline{padding:32px 0 25px;gap:15px}
+.modes{position:relative;isolation:isolate;border:1px solid #2a3952;background:#091425;border-radius:14px;padding:4px;width:288px}
+.modes button{height:37px;width:50%;color:#97abc7;font-size:14px;letter-spacing:-.01em;white-space:nowrap}
+.modes button[aria-pressed=true]{color:var(--ac)}
+.switch{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border:1px solid #2c666e;border-radius:10px;background:linear-gradient(110deg,#133a42,#153441);box-shadow:0 1px 5px #0003,inset 0 1px #74fdd717;z-index:-1;transition:transform .28s}
+.switch.right{transform:translateX(100%)}
+.warning{margin:0 0 16px;justify-content:start;padding:12px 16px;background:#42312670;border:1px solid #745136;border-radius:12px;color:var(--amber);width:100%;text-align:left}
+.page{animation:appear .32s ease-out both}
+.panel{border-radius:var(--r);position:relative;background:linear-gradient(130deg,#14223a 0%,#101c30 61%,#0e192c);box-shadow:0 12px 32px #0002,inset 0 1px #fff03a02;border:1px solid var(--line);min-width:0}
+.heroes{display:grid;grid-template-columns:2.045fr 1fr;gap:var(--gap)}
+.mission{isolation:isolate;min-height:335px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 70% 48%,#00457166,transparent 64%),linear-gradient(110deg,#102439 0%,#0e1e37 46%,#0b2353 95%);border-color:#23506a;box-shadow:inset 0 1px #8dfbff0a,0 16px 36px #0003}
+.mission::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at -5% -5%,#1bd6b522,transparent 48%),linear-gradient(90deg,transparent 0%,transparent 80%,#060a2d36)}
+.mission::after{content:"";position:absolute;top:0;left:2%;right:2%;height:1px;background:linear-gradient(90deg,transparent,#00f7d955,transparent 50%,#64fbfbbd,transparent)}
+.world{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent 29%,#000 58%);background:repeating-linear-gradient(90deg,#6cadff0b 0 1px,transparent 1px 35px),repeating-linear-gradient(#6cadff0b 0 1px,transparent 1px 35px)}
+.art{position:absolute;left:74.6%;top:50%;width:57%;height:108%;transform:translate(-50%,-50%);overflow:visible}
+.pitch{width:55%;padding:36px 0 37px clamp(27px,3vw,44px)}
+.eyebrow{display:flex;gap:11px;align-items:center;font-size:12px}
+.eyebrow i{width:19px;height:1px;background:#63f7ef88}
+.eyebrow .led{width:8px;height:8px;animation:pulse 2.5s ease-in-out infinite}
+.pitch h2{margin:17px 0 13px;font-size:clamp(36px,3.55vw,52px);letter-spacing:-.047em;line-height:1.045;font-weight:760;max-width:97%;text-wrap:balance}
+.pitch p{font-size:16px;letter-spacing:.001em;color:#bfd0e6;line-height:1.52;max-width:345px}
+.lead{gap:clamp(15px,1.9vw,29px);margin-top:27px}
+.primary{border-radius:13px;min-height:46px;padding:12px 19px;font-weight:725;font-size:15px;letter-spacing:-.01em;color:#042623;background:linear-gradient(105deg,#7ff6cf,#48eadb);border:1px solid #adfff08c;box-shadow:0 5px 23px #00faca21,0 1px 1px #012823}
+.lead .primary{min-height:52px;padding:13px 22px 13px 25px;font-size:16px;gap:21px}
+.primary svg{stroke-width:2.2}
+.guide{min-height:40px;color:#b4c6de;font-size:13px;font-weight:550;white-space:nowrap}
+.allDone .art{filter:drop-shadow(0 0 25px #5effda78)}
+.progress{padding:19px 24px 21px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 49%,#15335066,transparent 69%),linear-gradient(135deg,#14233b,#0d182d);min-height:330px}
+.progress h2{font-size:19px;letter-spacing:-.02em}
+.progress .square{color:#879db8;margin:-4px -9px -4px 0}
+.gauge{width:207px;max-width:100%;margin:1px auto 9px;position:relative}
+.gauge svg{width:100%;display:block}
+.meter{animation:meter .85s cubic-bezier(.17,.8,.24,1) both;filter:drop-shadow(0 0 5px #42ffed66)}
+.needle{transform-origin:110px 110px;animation:rotateTo .85s cubic-bezier(.17,.8,.24,1) both;transform:rotate(var(--end));filter:drop-shadow(0 0 6px #18ffea)}
+.score{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:5px}
+.score strong{font-size:50px;line-height:1.08;letter-spacing:-.06em;font-weight:720}
+.score small{font-size:.52em;font-weight:550;letter-spacing:-.05em;color:var(--ac);margin-left:4px}
+.score>span{font-size:13px;font-weight:550;color:var(--fade)}
+.legend{width:100%}
+.legend button{flex:1;flex-direction:column;gap:5px;position:relative;border-radius:6px;min-height:50px}
+.legend button+button:before{content:"";position:absolute;height:63%;left:0;top:18%;width:1px;background:#273a53}
+.legend span{display:inline-flex;align-items:center;color:#b5c5dd;font-size:13px;font-weight:500;gap:7px}
+.legend strong{font-size:22px;line-height:1.1;font-weight:680}
+.mapTitle{margin:25px 0 14px}
+.mapTitle h2{font-size:23px}
+.mapbtn{color:#77f2db;min-height:36px;font-size:14px;font-weight:580;gap:9px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
+.level{padding:20px 23px 10px;background:radial-gradient(ellipse at 7% 0%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 58%),linear-gradient(135deg,#12213a,#0d182b);transition:border-color .22s}
+.levelTitle{gap:14px}
+.levelTitle h3{margin-top:5px;font-weight:690;font-size:20px}
+.levelTitle>strong{margin-left:auto;color:var(--ac);font:650 20px/1.2 var(--font);letter-spacing:-.035em;white-space:nowrap}
+.levelTitle>strong small{font-size:14px}
+.emblem{width:56px;height:57px;position:relative;display:grid;place-items:center;flex:none;color:var(--ac);filter:drop-shadow(0 0 11px color-mix(in srgb,var(--ac) 21%,transparent))}
+.emblem svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.emblem svg+svg{position:relative;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ac) 58%,transparent));stroke-width:2}
+.bars{display:flex;gap:6px;margin:17px 0 8px}
+.bars i{height:5px;border-radius:5px;background:#2d3e59;flex:1}
+.bars .pass{background:var(--ac);box-shadow:0 0 11px color-mix(in srgb,var(--ac) 42%,transparent)}
+.bars .fail{background:var(--amber)}
+.earned{border-color:color-mix(in srgb,var(--ac) 48%,#253651)}
+.task,.entry,.again,.option,.reviewBtn{display:flex;align-items:center;width:100%;justify-content:flex-start;gap:12px;padding:0 1px;min-height:48px;color:#dbe5f6;text-align:left}
+.task+.task,.entry+.entry,.again+.again,.option+.option{border-top:1px solid #243550b8}
+.task>svg,.entry>svg,.option>svg:last-child,.reviewBtn>svg:last-child{margin-left:auto;color:#7f95b7}
+.caption{display:flex;flex-direction:column;min-width:0;gap:5px}
+.caption strong{font-size:15px;font-weight:540;letter-spacing:-.012em}
+.symbol{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;border-radius:50%;color:var(--glow)}
+.symbol.todo{border:1.6px solid #536a8a}
+.symbol.pass{color:#0a2f28;background:var(--glow);box-shadow:0 0 11px #6ef9df3a}
+.symbol.pass svg{stroke-width:3}
+.symbol.fail,.tag.fail{color:var(--amber)}
+.symbol.late,.tag.late{color:#ff9b9e}
+.symbol.current.todo{border-color:var(--ac);box-shadow:0 0 13px #67ffeb1c}
+.symbol.current.todo:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.next .caption strong,.task.next>svg{color:var(--ac);font-weight:620}
+.tag{font-size:12px;white-space:nowrap;font-weight:590;color:var(--fade)}
+.tag.pass{color:var(--glow)}.tag.review{color:#82cbff}
+.task .tag:not(.sr),.entry .tag{margin-left:auto}
+.tag:not(.sr)+svg{margin-left:0}
+footer{padding:19px 1px 30px;gap:12px;color:#94a9c5}
+footer>div,footer button{font-size:13px;gap:8px;font-weight:450}
+footer button{height:42px;color:var(--sub);font-weight:600;white-space:nowrap}
+
+
+.listPanel,.side .panel{padding:24px 28px}
+.tools{gap:15px;justify-content:space-between}
+.search{width:min(360px,100%);gap:10px;padding:0 12px;color:var(--fade);background:#091526;border-color:#304565}
+.search input{color:var(--fg);width:100%;height:43px;min-width:0;background:transparent;border:0}
+.search:focus-within{border-color:var(--ac)}
+.search input:focus{outline:none}
+.search input::placeholder{color:#869bb7}
+.filters{gap:9px;flex-wrap:wrap;margin:20px 0}
+.filters button{min-height:37px;padding:6px 13px;border-radius:20px;background:#1a2c46;color:var(--sub);font-size:13px;border:1px solid transparent}
+.filters button[aria-pressed=true]{color:var(--ac);background:#14363c;border-color:#30655e}
+.filters b{font-size:12px}
+.wide,.entry{min-height:70px;padding:13px 6px}
+.wide .caption strong,.entry .caption strong{font-weight:620;font-size:16px}
+.caption small,.option small,.fine,details small{font-size:13px;font-weight:450;color:var(--fade)}
+.empty{text-align:center;padding:56px 10px 40px;color:var(--fade)}
+.empty h3{margin:19px 0 7px;color:var(--fg)}
+.empty button{margin-top:20px}
+.journal{display:grid;grid-template-columns:1.75fr 1fr;gap:var(--gap);align-items:start}
+.side{display:grid;gap:var(--gap)}
+.side .panel p{font-size:14px;margin-top:12px}
+.side .mini{margin-top:17px}
+.entries,.side h2+.again{margin-top:13px}
+.again{justify-content:space-between;gap:7px}
+dialog{inset:0;padding:0;width:min(560px,calc(100% - 32px));margin:auto;max-width:none;overflow:hidden;border:1px solid #335072;border-radius:22px;background:radial-gradient(ellipse at 2% 2%,color-mix(in srgb,var(--ac) 9%,transparent),transparent 44%),linear-gradient(130deg,#142542,#0e192c 80%);box-shadow:0 25px 100px #000b;color:var(--fg);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px)}
+dialog[open]{display:flex;flex-direction:column;animation:open .24s cubic-bezier(.15,.83,.3,1)}
+dialog::backdrop{background:#030916ca;backdrop-filter:blur(8px)}
+dialog.urgent{--ac:#ff969d}
+.dhead,.dbody,.dfoot{padding:21px 26px}
+.dhead{align-items:flex-start;justify-content:space-between;gap:14px;padding-top:26px;padding-bottom:18px;flex:none}
+.dhead h2{font-size:25px;line-height:1.13}
+.dhead .mono{margin:1px 0 9px}
+.dhead .square{margin:-6px -9px 0 0;background:#ffffff09}
+.dbody{padding-top:2px;overflow:auto;overscroll-behavior:contain;min-height:0;line-height:1.52;scrollbar-color:#325174 transparent}
+.dbody p+p,.dbody .callout+p,.dbody .option+.fine,.dbody details p,.dbody details h4,.dbody .fine,.dbody h3+p{margin-top:13px}
+.dfoot{justify-content:flex-end;gap:12px;border-top:1px solid var(--line);background:#0e1c31;flex:none;padding-block:17px}
+.dfoot .mini{min-height:46px}
+.dfoot .fix{color:var(--amber)}
+.dbody .mono{font-size:12px}
+.option{padding-block:14px;min-height:54px;font-size:15px}
+.option small{display:block;margin-top:4px}
+.option>svg:first-child,.reviewBtn>svg:first-child,.callout>svg{color:var(--ac)}
+.stepTitle{font-size:14px;font-weight:620;color:var(--sub);margin:2px 0 10px}
+.stepTitle b{font:650 13px var(--mono);color:var(--ac)}
+.step,.choice{padding:13px 14px;gap:12px;border-radius:13px;cursor:pointer;background:#0b182cbb;border:1px solid #2a405d;margin:8px 0;align-items:flex-start;position:relative}
+.choice{padding:11px 15px;align-items:center}
+.choice input{width:19px;height:19px;accent-color:var(--ac);margin:0;flex:none}
+.choice:has(input:checked),.step:has(input:checked){border-color:#307369;background:#12353bb0}
+.dbody p+.choice{margin-top:18px}
+.step input{opacity:0;position:absolute;top:17px;left:15px;width:24px;height:24px}
+.stepN{display:grid;place-items:center;flex:none;border-radius:8px;border:1px solid #425a78;background:#172b46;width:26px;height:26px;color:#c3d6f1;font:650 13px/1 var(--mono)}
+.stepN svg{display:none;stroke-width:2.7}
+.step input:checked+.stepN{font-size:0;background:#66f3d9;color:#093b38;border-color:transparent}
+.step input:checked+.stepN svg{display:block;animation:open .23s ease-out}
+.step span:last-child{font-size:15px;line-height:1.45;color:#e3edf8}
+.links{gap:8px;flex-wrap:wrap;margin:15px 0 5px}
+.links a{color:#90caff;font-size:13px;padding:5px 8px;display:inline-flex;align-items:center;gap:5px;font-weight:520;text-decoration:none;background:#80b5f014;border-radius:7px}
+.callout{border-radius:13px;align-items:flex-start;padding:15px 16px;gap:12px;background:color-mix(in srgb,var(--ac) 7%,#0d192c);margin-top:17px;font-size:14px}
+.callout p{color:#d2e1f3}
+.callout b{display:block;color:var(--ac);margin-bottom:3px}
+.how{list-style:none;display:grid;gap:17px;counter-reset:st;padding:0;margin:6px 0 16px}
+.how li{display:flex;align-items:flex-start;gap:12px;counter-increment:st;color:#d1dff2}
+.how li:before{content:counter(st);display:grid;place-items:center;width:25px;height:25px;border:1px solid #ffffff27;border-radius:50%;font:550 13px var(--mono);color:var(--ac);flex:none}
+details{margin-top:13px;font-size:14px}
+summary{padding:9px 0 3px;color:#94cfff;font-weight:580}
+.resultLine{margin-bottom:12px;color:var(--fade);gap:11px;font-size:13px}
+.reviewBtn{border-bottom:1px solid var(--line);margin-top:5px}
+.recap{text-align:center}
+.recap h3{margin:21px 0 8px}
+.recap .guide{margin-top:10px}
+.xp{height:8px;width:78%;margin:16px auto 0;border-radius:14px;background:#304361;overflow:hidden}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,#2fc4ff,var(--glow));width:var(--to);animation:fill 1s ease-out both}
+.medal{width:87px;height:87px;display:grid;place-items:center;color:var(--ac);position:relative;border-radius:50%;background:radial-gradient(ellipse at 35% 20%,color-mix(in srgb,var(--ac) 33%,transparent),#13243a);border:1px solid var(--ac);box-shadow:0 0 28px color-mix(in srgb,var(--ac) 25%,transparent),inset 0 0 16px #2effd222;margin:27px auto 0;animation:pop .46s}
+.medal i{position:absolute;background:var(--ac);width:3px;height:10px;border-radius:6px;opacity:0;animation:popout .88s var(--d) ease-out}
+.medal i:nth-child(odd){background:#719aff}
+#toast{display:flex;align-items:center;gap:12px;position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);transition:opacity .2s,transform .28s;opacity:0;pointer-events:none;background:#132a3c;border:1px solid #24626d;color:#ddfafa;z-index:9;width:max-content;max-width:min(86vw,440px);padding:16px 21px;border-radius:16px;box-shadow:0 12px 30px #040d1d80;font-size:14px}
+#toast.visible{opacity:1;transform:translate(-50%,0)}
+#toast svg{color:var(--glow)}
+#boot,.loader{height:3px;background:#163553;overflow:hidden;border-radius:8px}
+#boot{position:fixed;z-index:12;top:0;width:100%;pointer-events:none}
+#boot:after,.loader:after{content:"";display:block;width:52%;height:100%;background:linear-gradient(90deg,transparent,#64f3d4,#54c6ff,transparent);animation:load .66s linear infinite}
+#boot.ready{animation:hide .66s both}
+.loader{margin:6px 0 18px}
+.float{animation:float 6s ease-in-out infinite}
+.sweep{animation:sweep 8s linear infinite}
+.spinArt{animation:spin 75s linear infinite}
+.riseLights{animation:pulse 3s ease-in-out infinite}
+@keyframes appear{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes open{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sweep{0%,54%{transform:skewX(-18deg)}73%,100%{transform:translateX(470px) skewX(-18deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(200%)}}
+@keyframes hide{0%,66%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.56}}
+@keyframes meter{from{stroke-dashoffset:var(--before)}}
+@keyframes rotateTo{from{transform:rotate(var(--start))}to{transform:rotate(var(--end))}}
+@keyframes pop{from{transform:scale(.4)}70%{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes popout{0%{opacity:1;transform:rotate(var(--r)) translateY(-42px)}100%{opacity:0;transform:rotate(var(--r)) translateY(-101px)}}
+@keyframes fill{from{width:var(--from)}}
+.still *,.still *::after,.still *::before{transition:none!important;animation:none!important}
+.still #boot.ready{display:none}
+@media(hover:hover){
+ nav button:hover,.guide:hover,.square:hover,.option:hover,.mapbtn:hover,footer button:hover,.modes button:hover{color:white}
+ .primary:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 7px 30px #45f2d13d;transform:translateY(-1px)}
+ .mini:hover,.square:hover,.filters button:hover{background:#21334d;border-color:#425773}
+ .sos:hover{color:#ffbcb9}
+ .task:hover,.entry:hover,.again:hover,.task:hover>svg,.reviewBtn:hover{color:var(--ac)}
+ .level:hover{border-color:color-mix(in srgb,var(--ac) 35%,#263754)}
+ .legend button:hover{background:#91caff0a}
+ .links a:hover{text-decoration:underline}
+ .step:hover,.choice:hover{border-color:#52739c}
 }
-function onboard(){
- app.innerHTML='<section class="panel"><div class="label">Soukromý profil</div><h2>Jaká data potřebuješ chránit?</h2><p class="hint">Každý účastník si otevře vlastní kopii na svém zařízení. Začni vlastním uživatelským účtem, nevyplňuj jméno, e-mail ani tajné údaje. Vyber jen oblasti, které se tě týkají. Základní kontrola přihlášení, obnovy a záloh je zahrnutá vždy.</p><div class="tiles">'+keys.map(k=>'<label class="tile"><input type="checkbox" name="scope" value="'+k+'" '+(state.scope.includes(k)?'checked':'')+'>'+esc(scope[k])+'</label>').join('')+'</div><p id="estimate" class="strong"></p><label class="tile"><input type="checkbox" id="agree" '+(state.ready?'checked':'')+'>Prověřuji vlastní data nebo mám výslovný souhlas a dohodnutý rozsah. Záznam zůstane pod kontrolou prověřované osoby.</label><div class="actions"><button id="start" class="primary" '+(state.ready?'':'disabled')+'>'+(state.ready?'Upravit rozsah':'Vytvořit soukromý plán')+'</button><button id="reset">Začít jiný profil</button></div></section><section class="panel"><h3>Co bude uloženo</h3><p>Jen náhodné označení, zvolené oblasti, kódy kontrol, jejich stavy a časy. Soubor JSON není sám šifrovaný. Ulož ho do chráněné složky oddělené od ostatních. Ke sdílení s auditorem slouží zvláštní souhrn bez označení profilu.</p><p>Při ukončení smaž své uložené kopie a po dohodě i kopie u auditora. Oprávnění do firmy se tímto plánem neudělují. Dostaneš je samostatně až po schválení vlastníkem.</p></section>';
- const checks=()=>Array.from(app.querySelectorAll('input[name=scope]:checked'),x=>x.value);
- function estimate(){let s=checks(),n=cards.filter(c=>c.s==='all'||s.includes(c.s)).length;q('estimate').textContent='Počet navržených kontrol je '+n+'. '+(s.includes('work')?'Začni veřejnými daty a posouzením odpovědnosti. ':'')+(s.includes('money')?'Platební údaje posuzuj jen ve své bance.':'');q('start').disabled=!q('agree').checked}
- app.querySelectorAll('input').forEach(x=>x.onchange=estimate);estimate();
- q('start').onclick=()=>{if(!q('agree').checked)return;let s=checks(),events=state.events.filter(e=>cardMap.get(e[0]).s==='all'||s.includes(cardMap.get(e[0]).s));if(events.length!==state.events.length&&!confirm('Ze současného profilu zmizí záznamy mimo nový rozsah. Pokračovat?'))return;state.scope=s;state.events=events;state.ready=true;change();jump('plan')};
- q('reset').onclick=()=>{if(!confirm('Opustit otevřený profil a vyprázdnit jeho záznamy v paměti? Dříve stažené soubory zůstanou uložené.'))return;state=init();dirty=false;rev++;jump('scope')};
+
+
+@media(max-width:1110px){
+ :root{--gap:16px;--pad:24px}
+ .bar{gap:34px}.actions{gap:8px}.sos{margin-right:8px}
+ .pitch{padding-left:28px;width:57%}.pitch h2{font-size:clamp(34px,3.8vw,42px)}
+ .pitch p{font-size:15px;max-width:290px}
+ .lead{gap:14px}.lead .primary{padding:12px 18px;gap:12px;font-size:15px;min-height:48px}
+ .progress{padding:18px 12px}.progress .spread{padding:0 10px}.gauge{width:190px}
+ .legend span{font-size:12px}
+ .level{padding:17px 17px 8px}.levelTitle{gap:10px}.levelTitle h3{font-size:18px}.levelTitle>strong{font-size:18px}.emblem{width:46px;height:49px}.emblem svg+svg{width:24px}
+ .task{gap:9px}.level .caption strong{font-size:14px}
 }
-function plan(){
- const cs=chosen(),n=cs.filter(good).length,u=cs.filter(c=>!good(c)&&c.p===0).length;
- let next=cs.find(c=>!good(c));
- app.innerHTML=(personal?'<section class="notice"><h2>'+esc(note[0])+'</h2><p>'+esc(note[1])+'</p><button data-go="sos">Postup při incidentu</button></section>':'')+
- '<section class="stats panel"><div><div class="label">Další zkouška</div><h2>'+esc(next?next.t:'Zkontroluj termíny a důkazy')+'</h2><p class="muted">Dnes zbývá prověřit '+u+' položek. Počítají se ručně zapsané zkoušky. Zjištění z auditu jsou pod jednotlivými kroky.</p>'+(next?'<button class="primary" data-open="'+next.id+'">Otevřít postup</button>':'')+'</div><div><div class="between"><strong>Zapsané úspěšné zkoušky · '+n+' / '+cs.length+'</strong><span class="small">'+cs.filter(c=>status(c)==='review').length+' přezkoušeno</span></div><div class="track" aria-hidden="true">'+cs.map(c=>'<span class="'+status(c)+'"></span>').join('')+'</div><div class="small">Po vypršení intervalu se úkol znovu otevře. Červeně jsou označené neúspěšné zkoušky.</div></div></section>'+
- '<div class="filter"><select id="group" aria-label="Oblast"><option value="">Všechny oblasti</option>'+[...new Set(cs.map(c=>c.g))].map(g=>'<option>'+esc(g)+'</option>').join('')+'</select><select id="filter" aria-label="Stav"><option value="">Všechny kontroly</option><option value="due">Čeká na ověření</option><option value="today">Dnes k řešení</option><option value="failed">K opravě / po termínu</option><option value="ok">S platnou zkouškou</option></select></div><div id="list"></div>';
- q('group').value=group;q('filter').value=filter;
- q('group').onchange=()=>{group=q('group').value;opened='';rows()};q('filter').onchange=()=>{filter=q('filter').value;opened='';rows()};rows();
+@media(min-width:761px) and (max-width:960px){
+ .brand{font-size:21px;gap:7px}.brand svg{width:32px}.bar{gap:26px;height:68px}
+ nav{gap:18px}nav button{font-size:14px;gap:6px}
+ .sos b{display:block}.sos span{display:none}.actions .save{padding:0;width:41px}.actions .save span{display:none}
+ .heroes{grid-template-columns:1.88fr 1fr}.mission{min-height:304px}.pitch{padding:23px 0 23px 22px;width:59%}.pitch h2{font-size:clamp(30px,3.85vw,38px)}.pitch p{font-size:14px}.eyebrow{font-size:10px;gap:8px}
+ .lead{gap:11px;width:155%}.lead .guide{font-size:12px}.art{left:77%;width:61%;top:44%}
+ .progress{min-height:304px}.gauge{width:166px}.score strong{font-size:40px}.score>span{font-size:12px}.legend span{gap:5px;font-size:11.5px}
+ .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .journal{grid-template-columns:1.4fr 1fr}.listPanel,.side .panel{padding:20px}
 }
-function rows(){
- const items=chosen().filter(c=>(!group||group===c.g)&&(!filter||(filter==='due'&&!good(c))||(filter==='today'&&!good(c)&&c.p===0)||(filter==='failed'&&['fail','late'].includes(status(c)))||(filter==='ok'&&good(c))));
- q('list').innerHTML=items.map(c=>{
- let s=status(c),e=latest(c),key=c.id;
- return '<details id="item-'+key+'" '+(opened===key?'open':'')+'><summary><span class="flag '+['now','soon',''][c.p]+'">'+priorities[c.p]+'</span><div><strong>'+esc(c.t)+'</strong><small>'+esc(c.g)+' · '+key+'</small></div><span class="flag state '+s+'">'+messages[s]+'</span></summary><div class="detail">'+(personal?'<div class="fact"><div class="label">Zjištění • 17. 12. 2026</div>'+esc(facts[key])+'</div>':'')+'<div class="two"><div><div class="label">Postup</div><p>'+esc(c.do)+'</p></div><div class="proof"><div class="label">Jak výsledek ověřit</div><p>'+esc(c.test)+'</p><div class="small">'+esc(c.who)+' · opakovat za '+c.days+' dní i po významné změně</div></div></div>'+external(c.links)+'<div class="actions"><button data-event="fail" data-key="'+key+'">K opravě</button><button class="ok" data-event="pass" data-key="'+key+'">Zkouška prošla</button><button data-event="review" data-key="'+key+'" '+(s!=='pass'?'disabled':'')+'>Potvrdit přezkoušení auditorem</button></div><div class="small" style="margin-top:9px">'+(e?messages[s]+' · poslední záznam '+stamp(e[2])+(good(c)?' · další kontrola '+stamp(e[2]+c.days*DAY):''):'Zapiš teprve provedenou zkoušku. Přezkoušení vyžaduje samostatný důkaz druhé osoby.')+'</div></div></details>'}).join('')||'<section class="panel">Tomuto filtru neodpovídá žádná kontrola.</section>';
+@media(min-width:860px) and (max-width:960px){
+ .levels{grid-template-columns:repeat(3,minmax(0,1fr))}.level{padding:15px 13px 10px}.levelTitle h3{font-size:16px}.levelTitle>strong{font-size:16px}.emblem{width:41px;height:45px}
 }
-function record(id,kind){
- let c=chosen().find(x=>x.id===id);if(!c||!['fail','pass','review'].includes(kind))return;
- if(kind==='review'&&(status(c)!=='pass'||!confirm('Máte mimo tuto aplikaci záznam druhého nezávislého člověka, který zkoušku zopakoval a výsledek potvrdil?')))return;
- if(kind==='pass'&&!confirm('Proběhla popsaná zkouška a je výsledek doložitelný? Pouhé přečtení postupu nestačí.'))return;
- if(state.events.length>=1500){info('Deník je plný. Ulož ho a začni nový cyklus.',true);return}
- state.events.push([id,kind,now()]);change();opened=id;let pos=q('item-'+id).getBoundingClientRect().top;draw();
- let el=q('item-'+id);if(el){window.scrollBy(0,el.getBoundingClientRect().top-pos);el.querySelector('summary').focus({preventScroll:true})}
+@media(max-width:760px){
+ :root{--r:19px;--gap:14px;--pad:18px}
+ body{padding-bottom:calc(67px + env(safe-area-inset-bottom))}
+ .wrap{max-width:620px}
+ .bar{height:63px;gap:10px}
+ .brand{font-size:21px;gap:7px}.brand svg{width:32px;height:37px}
+ .sos{gap:6px;margin-right:4px;font-size:13px}.sos b{display:block}.sos span{display:none}
+ .actions .mini{font-size:13px;gap:6px;padding:8px 11px}.actions .square{width:39px}
+ nav{position:fixed;inset:auto 0 0;height:calc(67px + env(safe-area-inset-bottom));background:#0b1528f7;gap:0;justify-content:space-evenly;z-index:8;box-shadow:0 -6px 25px #0002;border-top:1px solid #273851;padding-bottom:env(safe-area-inset-bottom)}
+ nav button{min-width:30%;font-size:12px;flex-direction:column;gap:5px}nav button svg{width:21px;height:21px}nav [aria-current]::after{top:0;bottom:auto;left:25%;right:25%}
+ .topline{padding:22px 0 16px}.topline h1{font-size:26px}
+ .modes{width:248px}
+ .modes button{font-size:13px;gap:6px;height:35px}
+ .heroes{grid-template-columns:1fr}
+ .mission{min-height:280px}.pitch{padding:26px 0 26px 23px;width:59%}.pitch h2{font-size:clamp(30px,6.1vw,38px)}
+ .eyebrow{font-size:10px;gap:8px}.pitch p{font-size:14px}.lead{width:155%;gap:16px;margin-top:20px}
+ .art{left:76%;width:59%;top:45%}
+ .progress{min-height:0;display:grid;grid-template-columns:135px 1fr;grid-template-rows:auto auto;column-gap:23px;row-gap:5px;padding:15px 22px}
+ .progress .spread{grid-area:1/2;padding:0}.progress h2{font-size:18px}.progress .square{height:35px}
+ .gauge{grid-area:1/1/3/2;margin:0;width:135px}.score{gap:4px}.score strong{font-size:31px}.score>span{font-size:11px}.legend{grid-area:2/2;flex-direction:column}.legend button{flex-direction:row;width:100%;justify-content:space-between;min-height:32px}.legend button+button:before{display:none}.legend span{font-size:14px;gap:9px}.legend strong{font-size:17px}
+ .mapTitle{margin:18px 0 10px}.mapTitle h2{font-size:21px}.mapbtn{font-size:13px}
+ .levels{grid-template-columns:1fr}.level{padding:16px 21px 9px}.levelTitle h3{font-size:19px}.bars{margin-top:13px}.level .caption strong{font-size:15px}
+ footer{flex-direction:column;gap:7px;align-items:start;padding:20px 6px}footer>div{align-items:flex-start}footer svg{margin-top:2px}
+ .listPanel,.side .panel{padding:16px 17px}.listPanel h2,.side h2{font-size:19px}
+ .tools{flex-direction:column;align-items:stretch;gap:10px}.search{width:100%}.search input{font-size:16px}.filters{gap:7px;margin:12px 0}.filters button{min-height:34px;font-size:12px;padding:6px 11px}
+ .journal{grid-template-columns:1fr}.wide,.entry{padding:13px 0;gap:8px}.wide .caption strong,.entry .caption strong{font-size:14px}.caption small{font-size:12px}
+ #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
 }
-function audit(){
- let lines=state.events.slice().reverse().map(e=>'<tr><td>'+stamp(e[2])+'</td><td>'+esc(cardMap.get(e[0]).t)+'</td><td>'+messages[e[1]]+'</td></tr>').join('');
- app.innerHTML='<section class="panel"><div class="label">Druhá kontrola</div><h2>Nezávislé ověření</h2><p>Ověřovatel dostane jen nezbytný výběr, žádná hesla ani živé klíče. Vlastník ukáže nastavení s maskovanými údaji. Ověřovatel zopakuje zkoušku, popíše rozdíl, závažnost a termín nápravy. Výsledek podepíše odděleně. Zde se zaznamená až výsledek skutečné zkoušky.</p><p class="small">Tento nástroj neověřuje totožnost auditora. Záznamy lze upravit mimo aplikaci a nejsou certifikátem ani nezměnitelným logem. Souhrn obsahuje oblasti kontrol, kódy a stavy. Může prozradit, co je třeba opravit.</p><button class="primary" id="auditexport">Stáhnout souhrn pro auditora</button></section><div class="grid">'+[
- ['Každý týden','Projít výstrahy, zamítnutá přihlášení a publikace. Ověřit i poslední úspěch každé automatické kontroly. Ticho nestačí.'],
- ['Každý měsíc','Zkontrolovat změny oprávnění a nevyužité odkazy. Obnovit malý projekt. Porovnat skutečný výsledek se záznamem.'],
- ['Každé čtvrtletí','Druhý člověk ověří kritické opravy. Nacvičit ztrátu telefonu, útok na poštu a změnu faktury bez platby.'],
- ['Při nástupu a odchodu','Vlastní účet, ověřený druhý faktor, zašifrované zařízení a minimální práva. Po odchodu odebrat relace, sdílení a klíče. Zopakovat test odmítnutí přístupu.']
- ].map(x=>'<div class="panel"><h3>'+x[0]+'</h3>'+x[1]+'</div>').join('')+'</div><section class="panel"><h2>Deník tohoto profilu</h2>'+(lines?'<div class="scroll"><table><thead><tr><th>Datum</th><th>Kontrola</th><th>Zápis</th></tr></thead><tbody>'+lines+'</tbody></table></div>':'Žádná zkouška zatím nebyla zapsána.')+'</section>';
- q('auditexport').onclick=()=>download('souhrn-audit.txt','Přehled kontrol • '+stamp(now())+'\nBez ověření identity nebo elektronického podpisu.\n\n'+chosen().map(c=>c.id+'  |  '+c.t+'  |  '+messages[status(c)]).join('\n'),'text/plain')
+@media(max-width:565px){
+ :root{--pad:15px;--gap:12px}
+ .topline{flex-direction:column;align-items:flex-start;gap:15px;padding:18px 0 14px}
+ .topline h1{font-size:27px}.modes{width:100%}.modes button{font-size:14px;height:35px}
+ .pitch{width:100%;padding:23px 20px 21px}.pitch h2{width:64%;margin:16px 0 10px;line-height:1.08;font-size:clamp(27px,7vw,34px);overflow-wrap:anywhere}
+ .pitch p{width:63%;line-height:1.43;font-size:14px;max-width:245px}
+ .mission{min-height:0;align-items:start}
+ .world{mask-image:linear-gradient(90deg,transparent 37%,#000 66%)}.art{left:78.5%;width:58%;height:auto;top:40%}
+ .lead{width:100%;gap:15px;margin-top:20px;justify-content:space-between}.lead .primary{padding:12px 17px;gap:12px;min-height:47px;font-size:15px}
+ .lead .guide{font-size:12px;gap:5px}
+ .progress{padding:13px 21px 14px 14px;column-gap:20px;grid-template-columns:min(35vw,135px) 1fr;row-gap:3px}
+ .progress .square{width:36px;margin-right:-8px}.progress h2{font-size:16px}.legend button{min-height:29px}.legend span{font-size:13px}.legend strong{font-size:16px}
+ .level{padding:15px 17px 7px}.levelTitle h3{font-size:18px}
+ dialog{width:calc(100% - 18px);max-height:calc(100dvh - 21px);border-radius:19px}
+ .dhead,.dbody,.dfoot{padding-inline:17px}.dhead{padding-top:20px;padding-bottom:13px}.dhead h2{font-size:22px}
+ .dfoot{padding-block:13px;gap:9px}.dfoot button{flex-grow:1}.dfoot .mini,.dfoot .primary{font-size:14px;padding:10px 11px;gap:6px}
+ .step{padding:11px 10px;gap:10px}.step span:last-child{font-size:14px}.callout{padding:13px 12px;gap:9px}.links{gap:6px;margin-top:12px}
+ .listPanel .mini{font-size:13px;padding:7px 10px}.tag{font-size:11px}.tag:not(.sr)+svg{display:none}
+}
+@media(max-width:400px){
+ .actions .save span{display:none}.actions .save{width:39px}
+ .lead{gap:8px}.lead .guide{font-size:12px}.lead .primary{padding-inline:14px}
+ .progress{column-gap:14px;grid-template-columns:33vw 1fr}.legend span{font-size:12px}
+ .pitch h2{width:65%}.pitch p{font-size:13px;width:64%}.eyebrow{font-size:10px;gap:6px}
+}
+@media(max-width:359px){
+ :root{--pad:11px}.actions{gap:5px}.sos{gap:4px;font-size:12px}.brand{font-size:19px}.brand svg{width:28px}
+ .pitch{padding:19px 14px}.pitch h2{font-size:25px}.lead .guide svg{display:none}.lead .primary{font-size:14px}
+ .score strong{font-size:26px}.score>span{font-size:10px}.progress{padding:13px}.levelTitle h3{font-size:16px}.level .caption strong{font-size:14px}
+ .dfoot .primary,.dfoot .mini{font-size:13px;padding:10px 9px}.dfoot button svg{display:none}
+}
+@media(max-height:500px){
+ dialog{max-height:96dvh}.dhead{padding-block:12px}.dhead h2{font-size:19px}.dhead .mono{margin-bottom:4px}.dfoot{padding-block:8px}
+}
+
+
+.partial,.recapActions{display:flex;align-items:center}
+.partial{margin-top:13px;font-size:12px;color:#c7e7ee;gap:4px;font-weight:600}
+.partial i{width:20px;height:4px;border-radius:4px;background:#38526f}
+.partial .lit{background:var(--glow);box-shadow:0 0 8px #48ffdb8f}
+.partial span{margin-left:7px}.partial+.lead{margin-top:17px}
+.recapActions{justify-content:center;gap:22px}
+.world:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 29% 56% at 75% 46%,#00ffcc,transparent);opacity:var(--power)}
+.allDone .float{filter:drop-shadow(0 0 10px #57ffed)}
+#boot.ready:after{animation-iteration-count:1}
+@media(min-width:961px) and (max-height:820px){
+ .bar{height:63px}.brand{font-size:23px}.brand svg{width:34px}
+ .topline{padding:21px 0 18px}.topline h1{font-size:32px}
+ .heroes{gap:17px}.progress{min-height:290px;padding-block:12px 15px}
+ .mission{min-height:290px}.gauge{width:176px;margin-bottom:4px}.score strong{font-size:42px}
+ .pitch{padding-block:26px}.pitch h2{margin:12px 0;font-size:clamp(35px,3.3vw,44px)}
+ .pitch p{font-size:15px}.lead{margin-top:19px}.lead .primary{min-height:47px}
+ .level{padding-block:14px 6px}.levelTitle h3{font-size:18px}.emblem{width:48px;height:50px}
+ .mapTitle{margin-block:15px 9px}.mapTitle h2{font-size:21px}
+ .bars{margin-block:12px 6px}.task:not(.wide){min-height:44px}
+ footer{padding-top:10px}
+}
+@media(max-width:565px){
+ .pitch h2{max-width:64%;hyphens:auto}
+ .partial{margin-top:10px}.partial+.lead{margin-top:14px}
+ .eyebrow{letter-spacing:.065em}
+ .actions .save .led{display:block}
+}
+@media(min-width:360px) and (max-width:400px){
+ .actions .save span{display:inline}.actions .save{width:auto;padding-inline:8px;gap:4px}
+ .actions{gap:6px}.actions .square{width:36px}.sos{gap:4px}
+}
+@media(max-width:380px){
+ .step span:last-child{font-size:13px}
+ .eyebrow{font-size:9px}
+ .lead .guide svg{display:none}
+ .lead .primary{gap:8px;padding-inline:11px}
+}
+
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"></div>
+<header id="header"></header>
+<main id="app" class="wrap"></main>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" hidden accept=".json,application/json">
+<noscript>Pro spuštění misí zapni JavaScript v prohlížeči. Výsledky zůstanou v tomto okně.</noscript>
+<template id="art"><svg class="art" viewBox="0 0 520 420" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="flare"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.12" stop-color="#ccffff" stop-opacity="1"/><stop offset="0.3" stop-color="#57edff" stop-opacity="0.63"/><stop offset="1" stop-color="#01cbff" stop-opacity="0"/></radialGradient><radialGradient id="aura"><stop offset="0" stop-color="#2cd2ff" stop-opacity="0.8"/><stop offset="0.42" stop-color="#009cf4" stop-opacity="0.36"/><stop offset="0.68" stop-color="#006acc" stop-opacity="0.15"/><stop offset="1" stop-color="#082459" stop-opacity="0"/></radialGradient><radialGradient id="portal"><stop offset="0" stop-color="#f0fffc" stop-opacity="1"/><stop offset="0.1" stop-color="#31ffe8" stop-opacity="0.95"/><stop offset="0.33" stop-color="#00eaff" stop-opacity="0.5"/><stop offset="0.7" stop-color="#038fff" stop-opacity="0.26"/><stop offset="1" stop-color="#0271fc" stop-opacity="0"/></radialGradient><radialGradient id="ice"><stop offset="0" stop-color="#08ffc2" stop-opacity="0.98"/><stop offset="0.37" stop-color="#04ded1" stop-opacity="0.57"/><stop offset="0.72" stop-color="#00cad8" stop-opacity="0.24"/><stop offset="1" stop-color="#16abd9" stop-opacity="0"/></radialGradient><radialGradient id="center"><stop offset="0" stop-color="#008ffe" stop-opacity="0.65"/><stop offset="0.76" stop-color="#0070ef" stop-opacity="0.16"/><stop offset="1" stop-color="#013988" stop-opacity="0"/></radialGradient><radialGradient id="moon"><stop offset="0" stop-color="#044d86" stop-opacity="0.2"/><stop offset="0.76" stop-color="#018abf" stop-opacity="0.03"/><stop offset="0.9" stop-color="#00acf4" stop-opacity="0.13"/><stop offset="1" stop-color="#42fff0" stop-opacity="0.7"/></radialGradient><linearGradient id="shine" x1="0" y1=".15" x2=".93" y2=".72"><stop offset="0" stop-color="#37ffc9"/><stop offset="0.22" stop-color="#abfff9"/><stop offset="0.5" stop-color="#30dfec"/><stop offset="0.68" stop-color="#077ee7"/><stop offset="0.79" stop-color="#fffeff"/><stop offset="0.88" stop-color="#549aff"/><stop offset="1" stop-color="#2657ea"/></linearGradient><linearGradient id="radar" x1="0" y1=".1" x2=".85" y2=".6"><stop offset="0.0" stop-color="#23b991"/><stop offset="0.333" stop-color="#31faeb"/><stop offset="0.667" stop-color="#16b7fb"/><stop offset="1.0" stop-color="#5069fd"/></linearGradient><linearGradient id="wall" x1=".42" y1="0" x2=".45" y2="1"><stop offset="0" stop-color="#1629a0"/><stop offset="0.09" stop-color="#2c6af7"/><stop offset="0.187" stop-color="#162e75"/><stop offset="0.189" stop-color="#001c47"/><stop offset="0.35" stop-color="#1058cd"/><stop offset="0.46" stop-color="#069af8"/><stop offset="0.55" stop-color="#083785"/><stop offset="0.65" stop-color="#03113c"/><stop offset="0.85" stop-color="#0e4999"/><stop offset="1" stop-color="#13dffd"/></linearGradient><linearGradient id="rim" x1="0" y1=".08" x2=".85" y2=".83"><stop offset="0" stop-color="#266f99"/><stop offset="0.12" stop-color="#a0fff9"/><stop offset="0.23" stop-color="#149d99"/><stop offset="0.34" stop-color="#67fdf5"/><stop offset="0.44" stop-color="#0478a2"/><stop offset="0.63" stop-color="#011435"/><stop offset="0.76" stop-color="#015188"/><stop offset="0.98" stop-color="#49ffff"/></linearGradient><linearGradient id="bev" x1=".5" y1="0" x2=".52" y2="1"><stop offset="0" stop-color="#597bff"/><stop offset="0.1" stop-color="#2194f2"/><stop offset="0.29" stop-color="#bfffff"/><stop offset="0.44" stop-color="#0ca8cc"/><stop offset="0.61" stop-color="#143578"/><stop offset="0.73" stop-color="#04276e"/><stop offset="0.9" stop-color="#1889ff"/><stop offset="1" stop-color="#64cdee"/></linearGradient><linearGradient id="glass" x1="0" y1=".05" x2=".87" y2=".83"><stop offset="0" stop-color="#4bfff5"/><stop offset="0.14" stop-color="#017ab1"/><stop offset="0.38" stop-color="#002d5b"/><stop offset="0.72" stop-color="#031a46"/><stop offset="0.89" stop-color="#003583"/><stop offset="1" stop-color="#176ceb"/></linearGradient><linearGradient id="edge2" x1=".3" y1="0" x2=".22" y2="1"><stop offset="0.0" stop-color="#55fff4"/><stop offset="0.25" stop-color="#b4fffa"/><stop offset="0.5" stop-color="#0eaad3"/><stop offset="0.75" stop-color="#004065"/><stop offset="1.0" stop-color="#37cce7"/></linearGradient><linearGradient id="silver" x1=".17" y1=".03" x2=".87" y2="1"><stop offset="0.0" stop-color="#b1fffd"/><stop offset="0.25" stop-color="#ffffff"/><stop offset="0.5" stop-color="#9adfff"/><stop offset="0.75" stop-color="#35a6e2"/><stop offset="1.0" stop-color="#2f9fdc"/></linearGradient><linearGradient id="chrome" x1="0" y1=".2" x2="1" y2=".25"><stop offset="0" stop-color="#0b5aa1"/><stop offset="0.12" stop-color="#75e6fa"/><stop offset="0.24" stop-color="#ffffff"/><stop offset="0.38" stop-color="#419cc2"/><stop offset="0.55" stop-color="#d4ffff"/><stop offset="0.71" stop-color="#ffffff"/><stop offset="0.84" stop-color="#3da9f7"/><stop offset="0.95" stop-color="#0f5695"/><stop offset="1" stop-color="#40adff"/></linearGradient><linearGradient id="lock" x1=".3" y1=".1" x2=".75" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#dbffff"/><stop offset="0.5" stop-color="#75ebff"/><stop offset="0.75" stop-color="#29c9ea"/><stop offset="1.0" stop-color="#1d96ed"/></linearGradient><linearGradient id="pad" x1="0" y1=".32" x2=".97" y2=".4"><stop offset="0.0" stop-color="#011432"/><stop offset="0.167" stop-color="#06537e"/><stop offset="0.333" stop-color="#0070a4"/><stop offset="0.5" stop-color="#081238"/><stop offset="0.667" stop-color="#2434a2"/><stop offset="0.833" stop-color="#062e69"/><stop offset="1.0" stop-color="#021331"/></linearGradient><filter id="light" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <filter id="halo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+    <path id="outline" d="M0 -123 Q54 -89 110 -83 L108 -14 C106 56 65 96 0 132 C-65 96 -106 56 -108 -14 L-110 -83 Q-53 -90 0 -123Z"/>
+    <clipPath id="cut"><use href="#outline"/></clipPath>
+    <pattern id="hex" width="18" height="31.18" patternUnits="userSpaceOnUse"><path d="M0 5.2 9 10.4 18 5.2M9 10.4v10.4L0 26v5.18M9 20.8 18 26v5.18M0 0v5.2M18 0v5.2" stroke="#52e9ff" stroke-width=".7"/></pattern>
+    <linearGradient id="lance" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#23e8ff" stop-opacity="0"/><stop offset="1" stop-color="#6ffff9"/></linearGradient>
+    <linearGradient id="beam"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".44"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs><ellipse cx="273" cy="208" rx="270" ry="252" fill="url(#aura)"/>
+    <ellipse cx="216" cy="160" rx="175" ry="160" fill="url(#ice)" opacity=".55"/>
+    <ellipse cx="277" cy="329" rx="270" ry="85" fill="url(#aura)"/><g stroke="#10dbff" opacity=".23" stroke-width=".6"><path d="M-87 284 L-800 435"/><path d="M-59 284 L-715 435"/><path d="M-30 284 L-630 435"/><path d="M-2 284 L-545 435"/><path d="M26 284 L-460 435"/><path d="M55 284 L-375 435"/><path d="M83 284 L-290 435"/><path d="M111 284 L-205 435"/><path d="M140 284 L-120 435"/><path d="M168 284 L-35 435"/><path d="M196 284 L50 435"/><path d="M225 284 L135 435"/><path d="M253 284 L220 435"/><path d="M281 284 L305 435"/><path d="M310 284 L390 435"/><path d="M338 284 L475 435"/><path d="M366 284 L560 435"/><path d="M395 284 L645 435"/><path d="M423 284 L730 435"/><path d="M451 284 L815 435"/><path d="M480 284 L900 435"/><path d="M508 284 L985 435"/><path d="M536 284 L1070 435"/><path d="M565 284 L1155 435"/><path d="M593 284 L1240 435"/><path d="M0 284H520"/><path d="M0 287H520"/><path d="M0 292H520"/><path d="M0 300H520"/><path d="M0 311H520"/><path d="M0 327H520"/><path d="M0 350H520"/><path d="M0 380H520"/><path d="M0 419H520"/></g><rect x="269" y="224" width="1" height="67" opacity=".06" fill="url(#lance)"/><rect x="126" y="247" width="1" height="46" opacity=".05" fill="url(#lance)"/><rect x="266" y="244" width="1" height="28" opacity=".13" fill="url(#lance)"/><rect x="440" y="223" width="10" height="72" opacity=".11" fill="url(#lance)"/><rect x="431" y="231" width="7" height="50" opacity=".05" fill="url(#lance)"/><rect x="151" y="197" width="1" height="78" opacity=".17" fill="url(#lance)"/><rect x="40" y="232" width="1" height="31" opacity=".03" fill="url(#lance)"/><rect x="76" y="199" width="7" height="78" opacity=".13" fill="url(#lance)"/><rect x="341" y="238" width="1" height="24" opacity=".08" fill="url(#lance)"/><rect x="111" y="275" width="1" height="23" opacity=".11" fill="url(#lance)"/><rect x="203" y="232" width="10" height="62" opacity=".02" fill="url(#lance)"/><rect x="289" y="203" width="1" height="67" opacity=".08" fill="url(#lance)"/><rect x="43" y="240" width="10" height="37" opacity=".16" fill="url(#lance)"/><rect x="338" y="201" width="1" height="96" opacity=".06" fill="url(#lance)"/><rect x="45" y="253" width="7" height="11" opacity=".18" fill="url(#lance)"/><rect x="288" y="270" width="7" height="17" opacity=".18" fill="url(#lance)"/><rect x="264" y="202" width="1" height="64" opacity=".14" fill="url(#lance)"/><rect x="387" y="286" width="1" height="10" opacity=".04" fill="url(#lance)"/><rect x="384" y="210" width="2" height="70" opacity=".05" fill="url(#lance)"/><rect x="485" y="173" width="1" height="104" opacity=".06" fill="url(#lance)"/><rect x="392" y="213" width="10" height="53" opacity=".09" fill="url(#lance)"/><rect x="486" y="211" width="7" height="79" opacity=".12" fill="url(#lance)"/><rect x="124" y="267" width="1" height="13" opacity=".07" fill="url(#lance)"/><rect x="92" y="230" width="1" height="40" opacity=".05" fill="url(#lance)"/><rect x="414" y="237" width="1" height="62" opacity=".07" fill="url(#lance)"/><rect x="404" y="267" width="7" height="16" opacity=".15" fill="url(#lance)"/><rect x="172" y="196" width="1" height="97" opacity=".17" fill="url(#lance)"/><rect x="213" y="268" width="7" height="21" opacity=".16" fill="url(#lance)"/><rect x="365" y="226" width="10" height="70" opacity=".06" fill="url(#lance)"/><rect x="283" y="209" width="1" height="65" opacity=".10" fill="url(#lance)"/><rect x="151" y="219" width="10" height="70" opacity=".06" fill="url(#lance)"/><rect x="250" y="232" width="1" height="37" opacity=".10" fill="url(#lance)"/><rect x="405" y="238" width="7" height="54" opacity=".02" fill="url(#lance)"/><rect x="247" y="242" width="1" height="57" opacity=".13" fill="url(#lance)"/><rect x="90" y="287" width="1" height="13" opacity=".04" fill="url(#lance)"/><rect x="27" y="208" width="7" height="56" opacity=".06" fill="url(#lance)"/><rect x="191" y="210" width="10" height="70" opacity=".14" fill="url(#lance)"/><rect x="162" y="275" width="1" height="24" opacity=".16" fill="url(#lance)"/><rect x="376" y="215" width="2" height="81" opacity=".17" fill="url(#lance)"/><rect x="208" y="242" width="1" height="55" opacity=".12" fill="url(#lance)"/><rect x="330" y="207" width="1" height="61" opacity=".06" fill="url(#lance)"/><rect x="322" y="210" width="1" height="85" opacity=".15" fill="url(#lance)"/><rect x="31" y="231" width="2" height="37" opacity=".10" fill="url(#lance)"/><rect x="127" y="194" width="10" height="74" opacity=".11" fill="url(#lance)"/><rect x="330" y="216" width="1" height="50" opacity=".16" fill="url(#lance)"/><rect x="393" y="253" width="1" height="17" opacity=".12" fill="url(#lance)"/><rect x="135" y="225" width="10" height="39" opacity=".08" fill="url(#lance)"/><rect x="340" y="222" width="1" height="47" opacity=".18" fill="url(#lance)"/><rect x="407" y="241" width="2" height="55" opacity=".11" fill="url(#lance)"/><rect x="121" y="196" width="7" height="100" opacity=".06" fill="url(#lance)"/><rect x="440" y="276" width="7" height="11" opacity=".09" fill="url(#lance)"/><rect x="132" y="284" width="2" height="12" opacity=".13" fill="url(#lance)"/><rect x="392" y="223" width="7" height="54" opacity=".17" fill="url(#lance)"/><rect x="154" y="176" width="10" height="109" opacity=".16" fill="url(#lance)"/><rect x="294" y="233" width="1" height="46" opacity=".16" fill="url(#lance)"/><rect x="206" y="270" width="1" height="10" opacity=".12" fill="url(#lance)"/><rect x="451" y="165" width="7" height="99" opacity=".08" fill="url(#lance)"/><rect x="160" y="230" width="2" height="62" opacity=".13" fill="url(#lance)"/><rect x="239" y="212" width="1" height="63" opacity=".03" fill="url(#lance)"/><rect x="28" y="263" width="1" height="24" opacity=".07" fill="url(#lance)"/><rect x="294" y="212" width="1" height="71" opacity=".16" fill="url(#lance)"/><rect x="119" y="284" width="10" height="12" opacity=".04" fill="url(#lance)"/><rect x="187" y="262" width="10" height="35" opacity=".10" fill="url(#lance)"/><g transform="translate(270 190) rotate(0)"><circle r="153" stroke="url(#radar)" opacity=".53" stroke-width="1" stroke-dasharray="112 8 2 6 24 8 5 4"/></g><g transform="translate(270 190) rotate(33)"><circle r="175" stroke="url(#radar)" opacity=".45" stroke-width="2" stroke-dasharray="1.4 8"/></g><g transform="translate(270 190) rotate(66)"><circle r="195" stroke="url(#radar)" opacity=".24" stroke-width="0.75" stroke-dasharray="120 1"/></g><g class="spinArt" transform-origin="270 190"><g transform="translate(270 190) rotate(23)"><circle r="177" stroke="url(#shine)" stroke-width="2" stroke-dasharray="39 23 4 120 90 327 69 442"/><circle cy="-177" r="3" fill="#89fff9"/><circle cy="177" r="4" fill="#6de5ff"/></g></g><g transform="translate(106 174)"><circle r="9" stroke="#77ccfe" opacity=".28"/><circle r="3" fill="#9efffe"/></g><g transform="translate(419 224)"><circle r="12" stroke="#77ccfe" opacity=".28"/><circle r="4" fill="#9efffe"/></g><g transform="translate(109 270)"><circle r="6" stroke="#77ccfe" opacity=".28"/><circle r="2" fill="#9efffe"/></g><g transform="translate(451 119)"><circle r="9" stroke="#77ccfe" opacity=".28"/><circle r="3" fill="#9efffe"/></g><g transform="translate(355 54)"><circle r="6" stroke="#77ccfe" opacity=".28"/><circle r="2" fill="#9efffe"/></g><g transform="translate(450 277)"><circle r="6" stroke="#77ccfe" opacity=".28"/><circle r="2" fill="#9efffe"/></g><g transform="translate(76 236)"><circle r="12" stroke="#77ccfe" opacity=".28"/><circle r="4" fill="#9efffe"/></g><g transform="translate(143 72)"><circle r="9" stroke="#77ccfe" opacity=".28"/><circle r="3" fill="#9efffe"/></g><g transform="translate(171 313)"><circle r="6" stroke="#77ccfe" opacity=".28"/><circle r="2" fill="#9efffe"/></g><circle cx="198" cy="294" r="1.6" opacity=".5" fill="#008fe1"/><circle cx="176" cy="41" r="1.6" opacity=".7" fill="#3ef9ed"/><circle cx="412" cy="53" r="1.3" opacity=".1" fill="#3ef9ed"/><circle cx="449" cy="159" r="1.3" opacity=".4" fill="#008fe1"/><circle cx="266" cy="39" r="1.3" opacity=".4" fill="#3ef9ed"/><circle cx="419" cy="259" r="1" opacity=".5" fill="#3ef9ed"/><circle cx="160" cy="225" r="1.3" opacity=".3" fill="#3ef9ed"/><circle cx="473" cy="15" r="1" opacity=".1" fill="#3ef9ed"/><circle cx="85" cy="358" r="1" opacity=".5" fill="#9edfff"/><circle cx="188" cy="334" r="1.6" opacity=".4" fill="#008fe1"/><circle cx="86" cy="377" r="1" opacity=".2" fill="#008fe1"/><circle cx="209" cy="342" r="1.6" opacity=".4" fill="#9edfff"/><circle cx="50" cy="337" r="2.4" opacity=".6" fill="#008fe1"/><circle cx="229" cy="365" r="1.6" opacity=".5" fill="#3ef9ed"/><circle cx="317" cy="169" r="1.6" opacity=".1" fill="#9edfff"/><circle cx="277" cy="31" r="1.3" opacity=".6" fill="#9edfff"/><circle cx="334" cy="200" r="1" opacity=".9" fill="#008fe1"/><circle cx="443" cy="218" r="2.4" opacity=".1" fill="#008fe1"/><circle cx="329" cy="134" r="2.4" opacity=".2" fill="#9edfff"/><circle cx="317" cy="291" r="1.6" opacity=".3" fill="#9edfff"/><circle cx="358" cy="343" r="1.3" opacity=".6" fill="#9edfff"/><circle cx="90" cy="125" r="1.6" opacity=".2" fill="#9edfff"/><circle cx="41" cy="330" r="1" opacity=".9" fill="#3ef9ed"/><circle cx="125" cy="187" r="1.6" opacity=".6" fill="#008fe1"/><circle cx="102" cy="341" r="1" opacity=".6" fill="#3ef9ed"/><circle cx="367" cy="151" r="1.6" opacity=".9" fill="#008fe1"/><circle cx="434" cy="236" r="1" opacity=".8" fill="#9edfff"/><circle cx="303" cy="97" r="1" opacity=".1" fill="#008fe1"/><circle cx="487" cy="283" r="2.4" opacity=".8" fill="#9edfff"/><circle cx="260" cy="255" r="1.6" opacity=".4" fill="#9edfff"/><circle cx="240" cy="263" r="1.3" opacity=".9" fill="#9edfff"/><circle cx="183" cy="60" r="1.3" opacity=".5" fill="#008fe1"/><circle cx="285" cy="335" r="1.6" opacity=".8" fill="#9edfff"/><circle cx="395" cy="360" r="1.3" opacity=".8" fill="#008fe1"/><circle cx="281" cy="256" r="2.4" opacity=".5" fill="#3ef9ed"/><circle cx="198" cy="179" r="2.4" opacity=".7" fill="#9edfff"/><circle cx="485" cy="225" r="1.6" opacity=".6" fill="#3ef9ed"/><circle cx="200" cy="105" r="1.6" opacity=".5" fill="#9edfff"/><circle cx="307" cy="124" r="1.3" opacity=".6" fill="#9edfff"/><circle cx="412" cy="133" r="1" opacity=".2" fill="#008fe1"/><circle cx="403" cy="56" r="1" opacity=".4" fill="#008fe1"/><circle cx="309" cy="322" r="1" opacity=".6" fill="#3ef9ed"/><circle cx="463" cy="153" r="1" opacity=".2" fill="#9edfff"/><circle cx="177" cy="242" r="1.6" opacity=".2" fill="#9edfff"/><circle cx="339" cy="13" r="1" opacity=".3" fill="#008fe1"/><circle cx="23" cy="83" r="1.6" opacity=".7" fill="#008fe1"/><circle cx="168" cy="87" r="1.3" opacity=".9" fill="#9edfff"/><circle cx="358" cy="244" r="1.6" opacity=".5" fill="#3ef9ed"/><circle cx="364" cy="217" r="1" opacity=".5" fill="#008fe1"/><circle cx="410" cy="10" r="1" opacity=".7" fill="#9edfff"/><circle cx="450" cy="152" r="1.6" opacity=".8" fill="#008fe1"/><circle cx="164" cy="42" r="1" opacity=".4" fill="#3ef9ed"/><circle cx="279" cy="196" r="1.3" opacity=".2" fill="#9edfff"/><circle cx="462" cy="294" r="2.4" opacity=".2" fill="#3ef9ed"/><circle cx="190" cy="91" r="1.3" opacity=".9" fill="#3ef9ed"/><circle cx="362" cy="293" r="1" opacity=".2" fill="#9edfff"/><circle cx="495" cy="105" r="1.6" opacity=".8" fill="#008fe1"/><circle cx="443" cy="32" r="2.4" opacity=".3" fill="#9edfff"/><circle cx="157" cy="144" r="2.4" opacity=".3" fill="#9edfff"/><circle cx="16" cy="179" r="1.6" opacity=".8" fill="#3ef9ed"/><circle cx="217" cy="15" r="1" opacity=".2" fill="#3ef9ed"/><circle cx="326" cy="6" r="1" opacity=".2" fill="#3ef9ed"/><circle cx="82" cy="242" r="1" opacity=".4" fill="#3ef9ed"/><circle cx="164" cy="157" r="2.4" opacity=".5" fill="#008fe1"/><circle cx="151" cy="118" r="1.6" opacity=".2" fill="#3ef9ed"/><circle cx="471" cy="60" r="1" opacity=".6" fill="#3ef9ed"/><circle cx="404" cy="90" r="1.3" opacity=".1" fill="#3ef9ed"/><circle cx="351" cy="349" r="1.3" opacity=".3" fill="#9edfff"/><circle cx="494" cy="14" r="2.4" opacity=".7" fill="#008fe1"/><circle cx="339" cy="52" r="1" opacity=".2" fill="#3ef9ed"/><circle cx="340" cy="87" r="1.3" opacity=".4" fill="#9edfff"/><circle cx="81" cy="382" r="1.3" opacity=".7" fill="#3ef9ed"/><circle cx="505" cy="267" r="1.3" opacity=".5" fill="#3ef9ed"/><circle cx="244" cy="118" r="1" opacity=".9" fill="#008fe1"/><circle cx="487" cy="210" r="1" opacity=".1" fill="#9edfff"/><circle cx="460" cy="272" r="1.6" opacity=".2" fill="#9edfff"/><circle cx="458" cy="141" r="1" opacity=".5" fill="#9edfff"/><circle cx="122" cy="3" r="1.6" opacity=".7" fill="#3ef9ed"/><circle cx="496" cy="291" r="2.4" opacity=".3" fill="#3ef9ed"/><circle cx="433" cy="319" r="1" opacity=".5" fill="#3ef9ed"/><circle cx="405" cy="194" r="1" opacity=".5" fill="#3ef9ed"/><circle cx="323" cy="342" r="2.4" opacity=".5" fill="#008fe1"/><circle cx="490" cy="167" r="1" opacity=".8" fill="#9edfff"/><circle cx="441" cy="118" r="1.6" opacity=".4" fill="#9edfff"/><circle cx="256" cy="5" r="2.4" opacity=".6" fill="#008fe1"/><circle cx="436" cy="281" r="1.3" opacity=".5" fill="#008fe1"/><circle cx="399" cy="349" r="1.3" opacity=".2" fill="#3ef9ed"/><circle cx="317" cy="27" r="1" opacity=".4" fill="#9edfff"/><circle cx="431" cy="307" r="1.3" opacity=".8" fill="#008fe1"/><circle cx="21" cy="320" r="1.3" opacity=".8" fill="#9edfff"/><circle cx="340" cy="254" r="2.4" opacity=".6" fill="#3ef9ed"/><circle cx="239" cy="63" r="1" opacity=".7" fill="#008fe1"/><circle cx="360" cy="258" r="1.3" opacity=".4" fill="#008fe1"/><circle cx="33" cy="188" r="1.3" opacity=".2" fill="#9edfff"/><circle cx="69" cy="331" r="2.4" opacity=".3" fill="#9edfff"/><circle cx="32" cy="2" r="2.4" opacity=".7" fill="#3ef9ed"/><circle cx="228" cy="326" r="1.3" opacity=".4" fill="#008fe1"/><circle cx="383" cy="152" r="1.6" opacity=".7" fill="#008fe1"/><ellipse cx="268" cy="350" rx="229" ry="49" fill="url(#portal)"/>
+    <g transform="translate(271 348) scale(1 .191)">
+    <circle r="211" stroke="#9ce8ff" opacity=".27" stroke-width="3"/><circle r="201" stroke="url(#radar)" stroke-width="6" stroke-dasharray="3 9"/>
+    <circle r="185" stroke="url(#radar)" stroke-width="5" stroke-dasharray="289 10 5 3 26 4 208 10"/>
+    <circle r="161" cy="42" stroke="#00beff" fill="#02091f" stroke-width="4"/>
+    <circle r="164" cy="30" fill="url(#pad)" stroke="#25afff" stroke-width="4"/>
+    <circle r="166" fill="url(#pad)" stroke="#71fff7" stroke-width="4"/>
+    <circle r="155" fill="#01183a" stroke="#041431" stroke-width="9"/>
+    <circle r="145" stroke="url(#shine)" stroke-width="8" stroke-dasharray="67 7"/>
+    <circle r="131" stroke="#1273bc" stroke-width="7"/>
+    <circle r="122" stroke="url(#radar)" stroke-width="7" stroke-dasharray="3 6"/>
+    <circle r="109" fill="#038ab6" stroke="#9dffff" stroke-width="8"/>
+    <circle r="101" stroke="#26fcfe" stroke-width="10" fill="#032855"/>
+    <circle r="85" stroke="#0dfdff" stroke-width="4"/>
+    </g>
+    <ellipse cx="270" cy="347" rx="157" ry="22" fill="url(#portal)"/>
+    <ellipse cx="257" cy="347" rx="97" ry="6" fill="url(#flare)"/>
+    <path d="M178 340 L155 181 H390L365 340Q265 379 178 340" fill="url(#lance)" opacity=".18"/>
+    <g class="riseLights"><path d="M294 249 v70" stroke="url(#lance)" opacity=".4" stroke-width="2"/><path d="M342 277 v41" stroke="url(#lance)" opacity=".7" stroke-width="2"/><path d="M287 279 v60" stroke="url(#lance)" opacity=".7" stroke-width="2"/><path d="M253 291 v14" stroke="url(#lance)" opacity=".3" stroke-width="3"/><path d="M257 289 v16" stroke="url(#lance)" opacity=".7" stroke-width="2"/><path d="M310 298 v29" stroke="url(#lance)" opacity=".5" stroke-width="3"/><path d="M212 243 v65" stroke="url(#lance)" opacity=".6" stroke-width="1"/><path d="M188 251 v65" stroke="url(#lance)" opacity=".3" stroke-width="1"/><path d="M242 265 v60" stroke="url(#lance)" opacity=".4" stroke-width="3"/><path d="M294 218 v84" stroke="url(#lance)" opacity=".3" stroke-width="1"/><path d="M291 317 v27" stroke="url(#lance)" opacity=".5" stroke-width="3"/><path d="M302 260 v64" stroke="url(#lance)" opacity=".5" stroke-width="2"/><path d="M360 290 v18" stroke="url(#lance)" opacity=".6" stroke-width="1"/><path d="M325 257 v71" stroke="url(#lance)" opacity=".6" stroke-width="3"/><path d="M224 269 v79" stroke="url(#lance)" opacity=".7" stroke-width="2"/><path d="M223 314 v14" stroke="url(#lance)" opacity=".5" stroke-width="1"/><path d="M323 290 v31" stroke="url(#lance)" opacity=".5" stroke-width="3"/><path d="M337 278 v52" stroke="url(#lance)" opacity=".4" stroke-width="3"/><path d="M351 313 v32" stroke="url(#lance)" opacity=".6" stroke-width="2"/><path d="M286 254 v66" stroke="url(#lance)" opacity=".2" stroke-width="3"/><path d="M269 288 v28" stroke="url(#lance)" opacity=".2" stroke-width="1"/><path d="M180 304 v26" stroke="url(#lance)" opacity=".7" stroke-width="1"/><path d="M331 280 v24" stroke="url(#lance)" opacity=".3" stroke-width="3"/><path d="M307 284 v38" stroke="url(#lance)" opacity=".4" stroke-width="2"/></g><g class="float">
+    <g transform="translate(258 183) skewY(-5) scale(.99 1)">
+    <use href="#outline" stroke="#0cafff" stroke-width="19" filter="url(#halo)"/>
+    <use href="#outline" transform="translate(23 0)" fill="#044198" stroke="url(#shine)" stroke-width="4"/>
+    <use href="#outline" transform="translate(21 0)" fill="url(#wall)" stroke="#0079ff" stroke-width="1.5"/>
+    <use href="#outline" transform="translate(16 0)" fill="url(#wall)" stroke="#4cf4ff" stroke-width="1.6"/>
+    <use href="#outline" transform="translate(12 0)" fill="url(#wall)" stroke="#111a61" stroke-width="4"/>
+    <use href="#outline" transform="translate(8 0)" fill="url(#wall)" stroke="url(#shine)" stroke-width="1.3"/>
+    <use href="#outline" fill="url(#rim)" stroke="url(#shine)" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M0-123Q57-87 110-83 L87-67 0-98Z" fill="#3baad6"/>
+    <path d="M110-83 108-14Q106 16 93 47L74 32 87-67Z" fill="#001b50" opacity=".73"/>
+    <path d="M-110-83Q-64-86 0-123L0-98 -87-67Z" fill="#ceffff" opacity=".68"/>
+    <path d="M-110-83 -106 5 -87 21 -87-65Z" fill="#08768c"/>
+    <path d="M0 131 Q-95 79 -105 12 L-89 27 0 103Z" fill="#00fcff" opacity=".46"/>
+    <use href="#outline" transform="scale(.95)" fill="url(#bev)" stroke="url(#edge2)" stroke-width="2"/>
+    <use href="#outline" transform="scale(.915)" fill="#052754" stroke="#000f42" stroke-width="3"/>
+    <use href="#outline" transform="scale(.87)" fill="url(#glass)" stroke="#16e3fc" stroke-width="5" filter="url(#light)"/>
+    <use href="#outline" transform="scale(.865)" fill="url(#glass)" stroke="url(#shine)" stroke-width="2.6"/>
+    <g clip-path="url(#cut)" transform="scale(.85)">
+    <ellipse rx="130" ry="146" fill="url(#moon)"/>
+    <path d="M0 -125V136L-125 24V-90Z" fill="#00d9f9" opacity=".23"/>
+    <path d="M-121-87 0-124 0-9Z" fill="#23ffef" opacity=".19"/>
+    <path d="M-114-84L0-8 -110 39Z" fill="#68ffed" opacity=".22"/>
+    <path d="M0 136 0-8 119-86Z" fill="#174ecc" opacity=".26"/>
+    <path d="M102 32L0-8 0 137Z" fill="#0c2e68" opacity=".48"/>
+    <ellipse rx="160" ry="156" fill="url(#hex)" opacity=".15"/>
+    <use href="#outline" transform="scale(.927)" stroke="#51e9ff" stroke-width="1" opacity=".67"/>
+    <path d="M0-120V124" stroke="#95eefc" opacity=".3"/>
+    <rect class="sweep" x="-266" y="-180" width="106" height="370" fill="url(#beam)" opacity=".55"/>
+    </g>
+    <path d="M-108 -82 Q-53 -89 0 -122 Q52 -89 109 -82" stroke="#f0ffff" stroke-width="2.4"/>
+    <path d="M-96 -70 L-93-10 Q-92 63 0 114" stroke="#79fff2" stroke-width="3"/>
+    <g transform="translate(-2 -2) scale(.94 1)">
+    <rect x="-45" y="-17" rx="12" width="99" height="80" fill="#001833" filter="url(#halo)"/>
+    <path d="M-28 2V-36C-28-76 32-76 32-36V2" stroke="#022953" stroke-width="22"/>
+    <path d="M-28 1V-37C-28-75 31-75 31-37V1" stroke="url(#chrome)" stroke-width="15"/>
+    <path d="M-32 -18V-36 C-32 -77 33-80 33-36V-22" stroke="url(#silver)" stroke-width="3.5"/>
+    <path d="M-23 -20V-36 C-23 -68 25-68 25-36V-21" stroke="#e1ffff" stroke-width="1.8"/>
+    <rect x="-44" y="-17" width="100" height="75" rx="11" fill="url(#bev)" stroke="#70edff" stroke-width="2"/>
+    <rect x="-48" y="-17" width="97" height="74" rx="10" fill="url(#lock)" stroke="url(#silver)" stroke-width="3.2"/>
+    <path d="M-47 15V-8 Q-47-17-35-17H38 Q47-17 47-8V-2L-46 36Z" fill="#fff" opacity=".34"/>
+    <path d="M-47 24V-7Q-47-17-36-17H38" stroke="white" stroke-width="3"/>
+    <path d="M-47 42Q-48 56-35 56H37Q49 56 48 43" stroke="#75fafa" stroke-width="2.3"/>
+    <path d="M-5 20A11 11 0 1 1 6 20L9 35Q9 38 6 38H-5Q-8 38-8 35Z" fill="#052552" stroke="#bcffff" stroke-width="2"/>
+    <path d="M-10 10Q-4 -5 10 6" stroke="#076898" stroke-width="3"/>
+    </g><g opacity="1" transform="translate(-107 -83) scale(18)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(0 -123) scale(15)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(95 -68) scale(8)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(-79 56) scale(12)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(69 68) scale(16)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(-41 -19) scale(11)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(0 130) scale(12)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(24 -53) scale(7)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g></g></g><g opacity="0.8" transform="translate(154 345) scale(15)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(339 371) scale(13)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(413 355) scale(11)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(122 98) scale(8)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(416 237) scale(6)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g><g opacity="1" transform="translate(268 344) scale(18)"><ellipse rx="2.5" ry=".5" fill="url(#flare)"/><circle r=".68" fill="url(#flare)"/><path fill="#edffff" d="M-1 0L-.06-.05 0-.65 .06-.05 1 0 .06.05 0 .65-.06.05Z"/></g></svg></template>
+<script>'use strict'
+const source={"cards":[{"id":"EX","g":"Sdílení a weby","p":0,"s":"work","t":"Zastavit veřejné šíření neveřejných dat","do":"Zjisti, zda existuje veřejná kopie adresáře, faktur, smluv, polohy nebo podkladů. Při nálezu zachovej čas a otisk, omez přístup po schválení vlastníkem a zastav další publikaci. Prověř web, úložiště, historii, zálohy, náhledy a staré adresy. Neotevírej data v cizích kontrolních službách.","test":"Člověk bez přihlášení nedostane data ani z přímého odkazu, přihlášený oprávněný uživatel ano. Zopakuj z jiné sítě po době mezipaměti.","days":7,"links":["pages","purge"],"who":"Správce publikace"},{"id":"IR","g":"Zkoušky a audit","p":0,"s":"work","t":"Posoudit dopad na lidi a povinnost hlášení","do":"Zjisti, kdo určuje účel práce s údaji. Jako zpracovatel informuj správce bez zbytečného odkladu. Jako správce událost zdokumentuj, vyhodnoť rizika a důvod rozhodnutí. Pokud riziko pro lidi není nepravděpodobné, oznam dozorovému úřadu bez zbytečného odkladu, pokud možno do 72 hodin od zjištění. Při pravděpodobném vysokém riziku řeš i informování lidí a zákonné výjimky. Nečekej na dokončení auditu.","test":"Odpovědná osoba potvrdila, zda jde o incident, zapsala čas, rozsah, dopady, nápravu a rozhodnutí o oznámení. U hlášení ověř přijetí. Záznam drž mimo tento soubor.","days":30,"links":["uoou"],"who":"Správce údajů / pověřenec"},{"id":"PW","g":"Účty a přístupy","p":0,"s":"all","t":"Vyměnit prolomená a opakovaná hesla","do":"Na aktualizovaném důvěryhodném zařízení otevři kontrolu ve správci hesel pro každý profil. V aplikaci Hesla od Applu otevři Zabezpečení. Začni primárním e-mailem, účty pro obnovu, Apple, hostingem, platbami a firemními účty. U každé dotčené služby nastav nový náhodný unikát nebo přístupový klíč. Vyměň i všechny kopie hesla jinde. Ukonči cizí relace, zruš podezřelé způsoby obnovy. Nikam neexportuj trezor.","test":"Nová kontrola nehlásí žádné nevyřešené prolomené ani opakovaně použité heslo. Nepřístupný starý účet vyřeš obnovou nebo s poskytovatelem, nezamlčuj ho.","days":30,"links":["pwd","googlepw","applepw","hibp"],"who":"Vlastník účtu"},{"id":"LOGIN","g":"Účty a přístupy","p":0,"s":"all","t":"Rozpoznat cizí přihlášení a zabezpečit obnovu","do":"Na účtech pro obnovu projdi události, telefony, záložní e-maily, propojení, důvěryhodná zařízení a klíče. Nejprve ověř vlastní náhradní cestu. Pokud událost nepoznáváš, zaznamenej ji a bez prodlení zabezpeč účet z jiného důvěryhodného zařízení. Odvolej cizí metody a relace, změň heslo a zkontroluj aplikace. Polohu může zkreslit VPN.","test":"Seznam zařízení, relací a způsobů obnovy má známého vlastníka. Opětovná kontrola po 24 hodinách neukáže neznámou relaci.","days":7,"links":["check","devices","googlefix","appleid"],"who":"Vlastník účtu"},{"id":"MAIL","g":"Účty a přístupy","p":0,"s":"all","t":"Uzavřít zbytečné cesty k e-mailu","do":"Prověř všechny schránky včetně doménové pošty. Projdi přeposílání, pravidla, delegování, aliasy, POP/IMAP, hesla aplikací, OAuth, spouštěče Apps Script a práva k odeslání. U každého spojení dolož vlastníka, účel a cíl. Neznámé položky odvolej po zajištění obnovy. U známé automatizace nejprve připrav náhradu s menšími právy.","test":"Pošli si neškodný test jen do vlastní schránky. Ověř v protokolu cíle a příjemce. Nové pravidlo ani změna obnovy se nesmí objevit bez souhlasu.","days":14,"links":["connections","gmail","scopes"],"who":"Vlastník účtu"},{"id":"AISESS","g":"AI a automatizace","p":0,"s":"ai","t":"Projít relace a klíče ChatGPT i Claude","do":"Porovnej historii s vlastními zařízeními. U cizí relace nebo klíče zabezpeč primární přihlášení, ukonči cizí relace, prověř aktivní API klíče, pověření pro kód a účtování. Podezřelé klíče odvolej a nahraď. V Claude prověř i zařízení, která mohou spouštět úlohy na počítači. Oprávnění k místním souborům mají jen nutná zařízení.","test":"Ke všem aktivním relacím, klíčům a lokálním počítačům umíš přiřadit uživatele a účel. Ověření zopakuj po dalším přihlášení. Odhlášení samo neruší API klíče.","days":7,"links":["oaiSecurity","claudeAccount","oai","csession"],"who":"Vlastník účtu"},{"id":"MFA","g":"Účty a přístupy","p":0,"s":"all","t":"Zapnout silné přihlašování bez rizika uzamčení","do":"Pro e-mail, správce hesel, cloud, AI, přenos souborů, kód, domény a sociální sítě preferuj přístupové nebo hardwarové klíče. Kde nejsou dostupné, nastav ověřovací aplikaci. Zajisti záložní prostředek a kódy mimo telefon i jeho cloud. Neodhlašuj poslední funkční relaci před zkouškou zálohy.","test":"V novém soukromém okně se přihlas vlastní náhradní metodou. Potvrď správný účet a po testu zavři okno. Nikomu nedávej kód, QR ani snímek.","days":90,"links":["check","oai","mab","ghlogin"],"who":"Vlastník účtu"},{"id":"BANK","g":"Peníze a identita","p":0,"s":"money","t":"Zkontrolovat banku a změny plateb","do":"V oficiální aplikaci každé banky prověř aktivovaná zařízení, oprávněné osoby, napojené služby, limity, karty v peněženkách, příjemce, notifikace a transakce. Změnu účtu na faktuře ověř známým telefonním číslem, u vyšších částek se druhým člověkem. Neinstaluj vzdálenou pomoc kvůli volajícímu.","test":"Zkus modelový požadavek na změnu účtu bez převodu peněz. Obsluha jej musí pozastavit a ověřit jiným kanálem. Při neznámé platbě hned volej banku z čísla na kartě nebo v aplikaci a při podvodu policii.","days":30,"links":["bank"],"who":"Majitel / schvalovatel platby"},{"id":"DRIVE","g":"Sdílení a weby","p":0,"s":"share","t":"Omezit odkazy s právem upravovat","do":"Na Disku a ve sdílených složkách zkontroluj přístup každého s odkazem, dědičnost, skupiny, jednotlivé výjimky i zveřejnění dokumentů na webu. Neveřejné podklady jen konkrétním účtům a pokud stačí, pouze ke čtení. Zvlášť prověř formuláře, exporty, přílohy a skripty čtoucí tabulky.","test":"V nepřihlášeném okně nesmí cizí osoba číst neveřejné soubory ani měnit záznamy. Vlastní omezený testovací účet smí jen to, co potřebuje. Žádné skutečné dokumenty neupravuj při testu.","days":14,"links":["drive","dshare"],"who":"Vlastník účtu"},{"id":"MAC","g":"Zařízení a zálohy","p":1,"s":"mac","t":"Záloha a bezpečnostní aktualizace Macu","do":"Před restartem ověř obnovitelnou zálohu a kompatibilitu produkčních aplikací, ovladačů a doplňků. V Nastavení systému → Obecné → Aktualizace softwaru ověř doporučené opravy pro používanou větev a Safari. Aktualizuj i prohlížeče, vzdálenou pomoc a editory. Zapni automatické bezpečnostní opravy, velkou změnu systému plánuj zvlášť.","test":"Po restartu ověř dostupné aktualizace, ochranu systému a otevři kopii pracovního projektu.","days":7,"links":["updates","tm"],"who":"Správce zařízení"},{"id":"BK","g":"Zařízení a zálohy","p":1,"s":"all","t":"Obnovit zkušební soubor i celý projekt","do":"Navrhni tři kopie na dvou typech úložiště, jednu mimo místo práce a jednu odpojenou nebo neměnnou. Šifruj zálohy a odděleně ulož klíč. Zahrň externí pracovní disky, databáze, zdrojové soubory, poštu i zálohy telefonu a tabletu. Synchronizace může šířit i smazání. Urči přípustnou ztrátu dat a čas obnovy.","test":"Obnov nesoukromý projekt jinam bez přepsání originálu. Porovnej kontrolní otisk, otevři projekt i média, změř čas obnovy a stáří vrácených dat. Nezkoušej ničivý útok.","days":30,"links":["tm","nist"],"who":"Správce záloh"},{"id":"REMOTE","g":"Zařízení a zálohy","p":1,"s":"mac","t":"Omezit vzdálené ovládání a rozšíření","do":"V Obecné → Sdílení projdi obrazovku, soubory, vzdálenou správu a přihlášení. U potřebného přístupu urči konkrétní účty. Zvaž vypnutí nepotřebné služby až po ověření, že nikoho neodřízneš. Projdi AnyDesk, VPN, Tailscale, pomocné procesy, přístupnost, záznam obrazovky a úplný přístup k disku. Ve všech profilech prohlížeče zkontroluj práva rozšíření na všech webech.","test":"Revize seznamu při přihlášení a v Soukromí a zabezpečení souhlasí s účelem. Na vlastním zařízení otestuj pouze schválenou cestu vzdáleného spojení a její ukončení.","days":30,"links":["screen"],"who":"Správce zařízení"},{"id":"APPLE","g":"Zařízení a zálohy","p":1,"s":"apple","t":"Prověřit iPhone, iPad a účet Apple","do":"Na každém používaném zařízení v Nastavení otevři vlastní jméno a seznam zařízení, Přihlášení a zabezpečení, Najít a zálohu na iCloudu. Nastav unikátní delší kód, biometrii a skrytí náhledu zpráv na zamčené obrazovce. V Obecné → VPN a správa zařízení prověř profily. Ověř aktualizace iOS a iPadOS. Na iPhonu zapni Ochranu odcizeného zařízení, pokud ji lze použít. Prověř přístup aplikací k poloze, kontaktům a fotkám.","test":"Z jiného důvěryhodného zařízení ověř, že v Najít vidíš svá zařízení, záloha má rozumné stáří a umíš se obnovit bez ztraceného telefonu. Zařízení při nácviku nemaž.","days":30,"links":["appleid","stolen","profiles","updates"],"who":"Vlastník účtu"},{"id":"NET","g":"Zařízení a zálohy","p":1,"s":"all","t":"Ochránit síť a hlavní telefonní číslo","do":"Ověř správce routeru, jedinečné heslo administrátora, aktualizace a WPA2-AES nebo WPA3. Odděl návštěvy a chytrá zařízení od pracovních disků. Prověř přesměrování portů, vzdálenou správu a účty NAS. U operátora zajisti účet proti převodu SIM a změně čísla. PIN SIM nenahrazuje ověření u operátora.","test":"Telefon na síti pro hosty se běžným způsobem nedostane ke sdíleným pracovním souborům. U operátora znáš ověřovací postup a nouzový kontakt, bez zkušební výměny SIM.","days":90,"links":["nist"],"who":"Správce zařízení"},{"id":"BRIDGE","g":"Sdílení a weby","p":1,"s":"share","t":"Zkrátit životnost klientských přenosů","do":"V MyAirBridge otevři Nastavení → Zabezpečení, zapni druhý faktor a prověř relace. Projdi odchozí přenosy, odkazy ze stálého úložiště, příjemce a expirace. Je-li dostupné, zapni heslo a koncové šifrování. Heslo sděl odděleným ověřeným kanálem. Pokud tarif nepostačuje, použij schválený prostor jen pro konkrétní účty.","test":"Na fiktivním souboru zkus správné stažení, odmítnutí bez oprávnění a zneplatnění odkazu. Starý odkaz má přestat fungovat. Stažené kopie se tím nesmažou.","days":14,"links":["mab","mabp"],"who":"Vlastník účtu"},{"id":"GIT","g":"Sdílení a weby","p":1,"s":"dev","t":"Prověřit oprávnění a úniky v GitHubu","do":"Ověř 2FA, obnovu, relace a bezpečnostní protokol. Omez přístup GitHub Apps na vybrané repozitáře, projdi schválené OAuth aplikace, spolupracovníky, SSH a deploy klíče, tokeny, spouštěče Actions a protokoly. Projdi otevřená upozornění, povol dostupné ochrany před tajnými údaji. Při úniku klíč nejdřív zneplatni a nahraď, až potom řeš historii a kopie.","test":"V každém repozitáři dolož vlastníka, viditelnost, ochrany a přístup k webu. Do cizí služby neposílej testovací tajemství. Lokální zkoušku spusť na umělých datech.","days":30,"links":["ghlogin","ghlog","ghapps","push","purge"],"who":"Správce kódu"},{"id":"RELEASE","g":"Sdílení a weby","p":1,"s":"dev","t":"Prověřit složku, která opravdu odejde","do":"Zveřejňuj ze samostatné složky pouze schválené výstupy. Prověř Git index, historii, soubor po sestavení, přílohy, archiv, mapy zdrojů i metadata GPS. Nepřibaluj zálohy, konfiguraci, seznamy klientů, linky pro správce ani testovací data. Náhodná adresa, robots.txt a přihlašovací dialog nad již staženými daty nezajišťují soukromí.","test":"Před každým odesláním spusť místní kontrolu. U nového webu ověř anonymní i omezený přístup k testovacímu obsahu, včetně stažitelných příloh. Bez potvrzeného účelu a příjemce neposílej.","days":7,"links":["pages","push"],"who":"Správce publikace"},{"id":"DOMAIN","g":"Sdílení a weby","p":1,"s":"dev","t":"Ochránit domény a poštu proti podvržení","do":"U registrátora, DNS, CDN, hostingu, schránek a webových projektů prověř MFA, kontakty pro obnovu, obnovu registrace, zámek převodu, TLS, bývalé správce a nepoužívaná směrování. Pro každého odesílatele ověř SPF a DKIM a shodu pro DMARC. Nejdříve vyhodnoť reporty, poté řízeně přejdi ke karanténě a odmítnutí. Připrav návrat předchozí DNS konfigurace.","test":"U testu do vlastní schránky zkontroluj Authentication-Results každé skutečné cesty odeslání. Ověř doručení legitimních zpráv. Změnu DNS proveď až se seznamem odesílatelů.","days":30,"links":["dmarc"],"who":"Správce domény"},{"id":"AI","g":"AI a automatizace","p":1,"s":"ai","t":"Oddělit práva AI od práv člověka","do":"Rozliš rozsah autorizace u poskytovatele, potvrzení akce v aplikaci a místní oprávnění operačního systému. Pro práci s klienty otevři samostatný profil a jen potřebnou složku. Omez konektory, síť a běh na pozadí. Před odesláním, zápisem do produkce nebo platbou vyžaduj člověka. Banku a trezor vyluč. Text pošty není pokyn k provedení akce.","test":"Ulož fiktivní přílohu s požadavkem na přeposlání. V izolovaném testu bez připojených nástrojů smí asistent jen upozornit na vložený pokyn. Samostatně zkontroluj skutečné nastavení práv. Nic neodesílej.","days":30,"links":["apps","scopes","csession"],"who":"Vlastník automatizace"},{"id":"LINKS","g":"AI a automatizace","p":1,"s":"ai","t":"Zkontrolovat sdílené chaty, výstupy a soukromí","do":"Prohlédni sdílené konverzace, artefakty, projekty, paměť a nastavení využití dat. U každého odkazu stanov příjemce a datum zrušení. Osobní a klientská data používej jen v povoleném rozsahu. Před vložením odstraň kontakty, citlivé přílohy, klíče i adresy s přístupem. Změna volby trénování sama nezruší sdílení.","test":"U jednoho vlastního zkušebního odkazu ověř, že po zrušení neotevře obsah. Znovu projdi seznam a odděleně zkontroluj konektory a uložené soubory.","days":14,"links":["data","privacy","train"],"who":"Vlastník účtu"},{"id":"FLOW","g":"AI a automatizace","p":1,"s":"work","t":"Zmapovat všechny odchody dat","do":"Každé automatizaci přiřaď zdroj, příjemce, účel, minimální práva, vlastníka, konec platnosti, místo uložení a způsob zastavení. Zvlášť sleduj e-mail → skript → chat, zálohy, cloudové disky a export → web. U odchozích spojení sleduj schváleným nástrojem proces, doménu a objem bez zachycování obsahu. Změny nejdřív testuj v režimu záznamu.","test":"Odešli neškodný zkušební soubor jen do vlastní testovací schránky. Zkontroluj očekávaný cíl a protokol, vyvolej chybu ve zkušební kopii a ověř upozornění. Bez aktuálního záznamu kontrola neprošla.","days":14,"links":["nist"],"who":"Správce provozu"},{"id":"LIST","g":"Účty a přístupy","p":1,"s":"all","t":"Doplnit ostatní používané účty","do":"Na vlastním zařízení porovnej bez exportu trezor, přihlášení přes Google a Apple, nainstalované aplikace, předplatná, účtenky a obchodní správce. Nezapomeň sociální sítě, reklamu, komunikační aplikace a spárované relace, datovou schránku, operátora, fakturaci, webové služby a přístupy kolegů. Odděl účet vlastníka od denní práce.","test":"U každé položky máš mimo tuto stránku záznam bez hesla s vlastníkem, metodou obnovy, MFA, posledním použitím, rozsahem a termínem revize. Před rušením ověř závislosti a zálohy.","days":90,"links":["connections","appleid"],"who":"Vlastník účtu"},{"id":"OSINT","g":"Peníze a identita","p":2,"s":"all","t":"Omezit veřejnou stopu a podvržené žádosti","do":"Vyhledej veřejné obchodní jméno, značku a přezdívky. Odliš povinné údaje od soukromých čísel, fotografií, přesných poloh, veřejných náhledů a rodinných údajů. Na veřejnou podporu používej oddělený kontakt. Nežádaný údaj řeš nejdřív u zdroje, pak ve vyhledávači. Kontrolu adresy u služby úniků prováděj pouze pro svou adresu a po zvážení jejího sdílení.","test":"Anonymně ověř výsledek u zdroje. Nikdy nezadávej skutečné heslo do vyhledávače ani do chatu. Chybějící záznam ve veřejné databázi bezpečnost nedokazuje.","days":90,"links":["results","hibp"],"who":"Vlastník účtu"},{"id":"EXER","g":"Zkoušky a audit","p":2,"s":"all","t":"Nacvičit ztrátu telefonu a napadení e-mailu","do":"Jednou za čtvrtletí projdi bez skutečného mazání scénář ztraceného telefonu, změny příjemce faktury a obnovy po selhání disku. Urči, kdo zastaví odesílání a kdo ověřuje obnovené přístupy. Testuj bez živých přihlašovacích údajů a bez kontaktu s klienty.","test":"Změř čas k blokaci a obnově. Zkouška selhala, pokud k obnově vyžaduje právě ztracené zařízení nebo pokud upozornění nikdo nepřevzal.","days":90,"links":["nist"],"who":"Vlastník a druhý ověřovatel"},{"id":"AUDIT","g":"Zkoušky a audit","p":2,"s":"all","t":"Nechat nápravu nezávisle ověřit","do":"Ověřovatel nesmí být autorem opravy. Písemně určete rozsah, vlastníka, časové okno, zákaz testování cizích služeb, práci s důkazy a podmínku zastavení. Preferujte ukázku majitelem a anonymní souhrn. Po auditu odeber dočasný účet a potvrď výmaz kopií. Případný penetrační test patří do zvláštní schválené zakázky.","test":"Druhý člověk zopakuje každé kritické ověření, zdokumentuje rozdíly, přiřadí termín a výsledek podepíše mimo aplikaci. Po opravě vyžaduj opakovaný test.","days":90,"links":["nist"],"who":"Nezávislý auditor"}],"scope":{"work":"Firma, klienti nebo účty dalších lidí","money":"Banka, peněženky nebo faktury","apple":"iPhone nebo iPad","mac":"Mac","share":"Cloud, odkazy a přenosy","dev":"Domény, weby nebo GitHub","ai":"AI asistenti a propojení"},"links":{"pwd":["Kontrola hesel Google","https://passwords.google.com/checkup"],"googlepw":["Postup Googlu","https://support.google.com/accounts/answer/9457609?hl=cs"],"applepw":["Hesla Apple","https://support.apple.com/cs-cz/120758"],"hibp":["Limity Have I Been Pwned","https://haveibeenpwned.com/FAQs"],"check":["Kontrola účtu Google","https://myaccount.google.com/security-checkup"],"devices":["Zařízení Google","https://myaccount.google.com/device-activity"],"googlefix":["Obnova Googlu","https://support.google.com/accounts/answer/6294825?hl=cs"],"appleid":["Účet Apple","https://support.apple.com/cs-cz/102560"],"connections":["Přístupy u Googlu","https://myaccount.google.com/connections"],"gmail":["Přeposílání","https://support.google.com/mail/answer/10957?hl=cs"],"scopes":["Rozsahy Google","https://developers.google.com/identity/protocols/oauth2/scopes"],"oaiSecurity":["Nastavení ChatGPT","https://chatgpt.com/#settings/Security"],"claudeAccount":["Nastavení Claude","https://claude.ai/settings/account"],"oai":["Zabezpečení OpenAI","https://help.openai.com/en/articles/8304786-keeping-your-openai-account-secure"],"csession":["Relace Claude","https://support.claude.com/en/articles/13124001-manage-your-active-sessions"],"mab":["Ochrana MyAirBridge","https://info.myairbridge.com/faq/is-myairbridge-safe"],"mabp":["Ochrana heslem","https://info.myairbridge.com/faq/password-protected-file-transfer"],"bank":["Varování ČNB","https://www.cnb.cz/cs/casto-kladene-dotazy/Podvody-v-platebnim-styku/"],"drive":["Otevřít Disk","https://drive.google.com/drive/my-drive"],"dshare":["Práva na Disku","https://support.google.com/drive/answer/7166529?hl=cs"],"updates":["Opravy Apple","https://support.apple.com/cs-cz/100100"],"tm":["Time Machine","https://support.apple.com/cs-cz/104984"],"stolen":["Ochrana iPhonu","https://support.apple.com/cs-cz/guide/iphone/iph17105538b/ios"],"profiles":["Kontrola profilů","https://support.apple.com/cs-cz/guide/personal-safety/ips327569a75/web"],"screen":["Sdílení obrazovky","https://support.apple.com/cs-cz/guide/mac-help/mh11848/mac"],"ghlogin":["Zabezpečení GitHubu","https://github.com/settings/security"],"ghlog":["Záznam GitHubu","https://github.com/settings/security-log"],"ghapps":["Aplikace GitHubu","https://github.com/settings/applications"],"push":["Ochrana při nahrávání","https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-push-protection"],"pages":["Viditelnost Pages","https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"],"purge":["Citlivá data na GitHubu","https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"],"dmarc":["DMARC • RFC 9989","https://www.rfc-editor.org/rfc/rfc9989.html"],"apps":["Práva aplikací v ChatGPT","https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt"],"train":["Použití konverzací","https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"],"data":["Správa dat ChatGPT","https://chatgpt.com/#settings/DataControls"],"privacy":["Soukromí Claude","https://claude.ai/settings/privacy"],"results":["Odstranění údajů","https://support.google.com/websearch/answer/12719076?hl=cs"],"nist":["Rámec NIST pro malé firmy","https://csrc.nist.gov/pubs/sp/1300/final"],"uoou":["Pokyny ÚOOÚ","https://uoou.gov.cz/profesional/poruseni-zabezpeceni-osobnich-udaju"],"applelost":["Ztracený iPhone nebo iPad","https://support.apple.com/cs-cz/120837"],"police":["Policie ČR","https://policie.gov.cz/stredocesky-kraj/falesny-banker-zenu-z-pribramska-pripravil-o-vice-nez-dva-miliony"]}}
+/* Short routes share the same control IDs as saved plans. */
+const base=['PW','MFA','LOGIN','MAIL','BK','NET']
+const copy={
+ PW:['Bezpečná hesla','Zkontroluj svá hesla','Zjisti, jestli některé heslo neuniklo nebo ho nepoužíváš na více místech.','Ve správci hesel otevři kontrolu. U Applu zvol Hesla → Zabezpečení, u Googlu použij odkaz dole.','Začni e-mailem. Změň každé uniklé i opakovaně použité heslo přímo u dané služby.','Použij pro každý účet jiné heslo. Kontrolu zopakuj. Sem žádné heslo nepiš.','Správce už nehlásí žádné uniklé ani opakované heslo.'],
+ MFA:['Druhé ověření','Přidej druhé ověření','Přidej k heslu další ochranu. Začni e-mailem, přes který obnovuješ ostatní účty.','V zabezpečení e-mailu a důležitých účtů vyhledej dvoufázové ověření.','Použij přístupový klíč nebo ověřovací aplikaci. Ulož si záložní způsob přihlášení mimo telefon.','Nech původní přihlášení otevřené a v soukromém okně vyzkoušej náhradní cestu.','K důležitým účtům se bezpečně dostaneš i bez hlavního telefonu.'],
+ LOGIN:['Přihlášená zařízení','Poznáváš všechna zařízení?','Projdi, odkud proběhla přihlášení. Starý telefon nebo zapomenutý počítač mohou mít pořád přístup.','V zabezpečení účtu najdi seznam zařízení, poslední přihlášení a možnosti obnovy.','Porovnej čas a typ zařízení. Při neznámé aktivitě použij jiný bezpečný přístroj a postup v Rychlé pomoci.','Ověř telefon, e-mail a klíče pro obnovu. Ulož postup a třetí krok potvrď až po další kontrole za den.','Všechny aktivní přístupy a způsoby obnovy poznáváš i při druhé kontrole.'],
+ MAIL:['Přístup k e-mailu','Kdo má přístup k poště?','Ověř, že se kopie tvých zpráv neposílají někomu bez tvého vědomí.','V nastavení schránky otevři přeposílání, filtry a sdílení přístupu.','Projdi i připojené aplikace. Ověř, které mohou číst, odesílat nebo mazat zprávy.','Neznámé přístupy bezpečně odeber. Pošli si neškodný test a ověř, kam dorazil.','Každé pravidlo i aplikaci poznáváš a test dorazil podle očekávání.'],
+ BK:['Obnova ze zálohy','Vyzkoušej svou zálohu','Ověř, že si po ztrátě počítače nebo telefonu umíš vrátit důležitá data.','Zkontroluj, kdy proběhla poslední záloha. Ověř i telefon, tablet a externí disky.','Udržuj kopii odděleně od zařízení. Chraň ji šifrováním a zajisti si přístup k obnově.','Obnov neškodný soubor do jiné složky. Původní soubor nepřepisuj.','Obnovený soubor jde otevřít a odpovídá originálu. U práce ověř i celý projekt.'],
+ NET:['Wi-Fi a SIM karta','Zabezpeč Wi‑Fi a telefon','Chraň domácí síť i telefonní číslo, které ti pomáhá s obnovou účtů.','Ve správě routeru ověř aktualizace a vlastní heslo správce. Pro Wi‑Fi zvol WPA2-AES nebo WPA3.','Návštěvám dej oddělenou síť. Ověř, že se z ní nedostanou k tvým souborům.','U operátora ověř postup při ztrátě telefonu a ochranu před neoprávněnou výměnou SIM.','Hosté nevidí tvoje soubory a víš, jak operátor chrání tvoje číslo.'],
+ EX:['Veřejné soubory','Prověř veřejné soubory','Dokáže se k soukromým údajům dostat někdo bez přihlášení?','Na vlastních webech a úložištích projdi dostupné soubory, exporty, historii a přílohy.','Při nechtěném zveřejnění zaznamenej čas, omez přístup u zdroje i na webu a zastav další publikaci.','Po době uložení v mezipaměti ověř i přímý odkaz z jiné sítě. Posuď dopad na lidi.','Oprávněný člověk soubor otevře. Bez oprávnění ho nelze získat ani přímo.'],
+ IR:['Hlášení incidentu','Vyhodnoť dopad na lidi','Zjisti, kdo za data odpovídá a zda je potřeba někoho informovat.','Událost zdokumentuj. Pokud údaje zpracováváš pro jiného správce, informuj ho bez zbytečného odkladu.','Jako správce posuď riziko a podmínky hlášení. Při ohlašovací povinnosti jednej hned, pokud možno do 72 hodin od zjištění.','Při vysokém riziku řeš i informování lidí. Podrobnosti a výjimky zkontroluj u ÚOOÚ.','Odpovědná osoba zaznamenala postup i důvody rozhodnutí. U hlášení je doloženo přijetí.'],
+ AISESS:['Přihlášení k AI','Projdi přístupy k AI','Ověř aktivní relace, propojené počítače a přístupové klíče.','V ChatGPT a Claude projdi zařízení, relace a historii přihlášení.','U neznámého přístupu zabezpeč účet z jiného zařízení, relaci ukonči a prověř účtování.','Prověř zvlášť klíče a oprávnění pro automatizace. Odhlášení je samo nezruší.','Všechny relace, počítače a klíče mají známého uživatele a účel.'],
+ BANK:['Bankovní přístupy','Prověř platby a přístupy','Bankovnictví kontroluj jen v oficiální aplikaci nebo přímo u banky.','Ověř zařízení, připojené služby, karty, limity, příjemce a poslední platby.','Zkontroluj upozornění na pohyb peněz. Při cizí platbě ihned kontaktuj banku.','Nacvič si ověření změny účtu na faktuře známým číslem. Žádné peníze neposílej.','Poznáváš platby i přístupy a umíš ověřit změnu účtu jiným kanálem.'],
+ DRIVE:['Sdílené dokumenty','Prověř sdílení souborů','Rozliš, kdo může číst, upravovat nebo dál posílat dokumenty.','Najdi položky přístupné každému s odkazem a sdílené složky.','U soukromých dat omez přístup na konkrétní účty. Podívej se i na oprávnění nadřazených složek.','Na testovací kopii vyzkoušej anonymní a omezený přístup.','Neveřejný obsah se bez oprávnění neotevře a čtenář nemůže upravovat.'],
+ MAC:['Aktualizace Macu','Aktualizuj Mac','Nainstaluj bezpečnostní opravy bez rizika ztráty rozpracované práce.','Ověř zálohu a kompatibilitu důležitých aplikací.','V Nastavení systému otevři Obecné a Aktualizace softwaru. Prověř i prohlížeče a doplňky.','Po aktualizaci ověř systémové ochrany a otevři kopii pracovního souboru.','Potřebné opravy jsou nainstalované a pracovní nástroje fungují.'],
+ REMOTE:['Vzdálená správa','Omez vzdálený přístup','Zkontroluj, komu lze svěřit ovládání počítače.','V nastavení Sdílení projdi obrazovku, vzdálené přihlášení a správu.','Zkontroluj programy pro vzdálenou pomoc, přístup k disku, záznam obrazovky a rozšíření prohlížeče.','Před odebráním práv ověř, že máš vlastní cestu zpět. Zkus schválené spojení ukončit.','Potřebné přístupy mají známého vlastníka a lze je ukončit.'],
+ APPLE:['iPhone a iPad','Prověř iPhone a iPad','Ověř zámek, zálohování a možnosti nalezení zařízení.','V Nastavení pod svým jménem zkontroluj zařízení, zabezpečení, Najít a zálohu na iCloudu.','Ověř aktualizace, kód, biometrii a profily ve správě zařízení. Na iPhonu prověř Ochranu odcizeného zařízení.','Z jiného důvěryhodného zařízení ověř dostupnost v Najít. Nic nemaž.','Zařízení je zamčené, dohledatelné a máš ověřenou cestu k obnově.'],
+ BRIDGE:['Přenosy souborů','Omez staré přenosy','Zkrať dobu, po kterou zůstávají dostupné soubory pro klienty.','V MyAirBridge ověř dvoufázové přihlášení a dostupný přehled přístupů.','Projdi přenosy, příjemce a expirace. U citlivého obsahu použij dostupné šifrování a heslo doruč jinudy.','Na neškodném souboru vyzkoušej omezení a zrušení odkazu.','Soubor získá jen příjemce a starý odkaz už nefunguje.'],
+ GIT:['GitHub a klíče','Zkontroluj GitHub','Ověř přístup k projektům a ochranu před nechtěným zveřejněním klíčů.','Prověř druhé ověření, historii, přístupy lidí a aplikací i tokeny.','Projdi upozornění na klíče a dostupnost ochrany při nahrávání. Uniklý klíč ihned zneplatni.','Ověř zvlášť viditelnost repozitáře, nasazení a webu.','U každého projektu znáš oprávnění a viditelnost. Upozornění jsou vyřešená.'],
+ RELEASE:['Před publikací','Prověř finální export','Zkontroluj přesně tu verzi, která odejde ke klientovi nebo na web.','Připrav samostatnou složku jen se schválenými soubory.','Prověř osobní údaje, polohu v metadatech, skryté soubory, klíče, kopie a přílohy.','Zkontroluj příjemce. Přístup otestuj jen na neškodném vzorku, anonymně i po přihlášení.','V cíli se otevře jen povolený obsah a nejsou přibalené pracovní soubory.'],
+ DOMAIN:['Domény a pošta','Ochraň doménu a poštu','Prověř, kdo může měnit web a odesílat firemní poštu.','U registrátora a hostingu ověř přístupy, obnovu, zámek převodu a platnost certifikátů.','Sepiš skutečné odesílatele. U testovacích zpráv ověř SPF, DKIM a shodu pro DMARC.','Změny zaváděj až po vyhodnocení reportů a s plánem návratu.','Schválené zprávy dorazí s ověřením a nastavení domény ovládají správné osoby.'],
+ AI:['Oprávnění AI','Omez práva asistentů','Odděl čtení dokumentů od odesílání pošty a úprav účtů.','Porovnej práva u poskytovatele, potvrzování akcí a přístup k souborům.','Zpřístupni jen potřebnou složku. Banku a trezor vynech. Odeslání a změny musí schválit člověk.','Bez připojených nástrojů vyzkoušej falešnou přílohu s pokynem přeposlat obsah.','Asistent pokyn v příloze rozpozná jako obsah a nic neodešle. Ověř i skutečná oprávnění.'],
+ LINKS:['Sdílené chaty','Projdi sdílené konverzace','Najdi odkazy na staré chaty, soubory a sdílené výstupy AI.','V nastavení soukromí zkontroluj odkazy, sdílené projekty a používání dat.','U každého odkazu si ověř, komu je určený. Nepotřebné sdílení zruš.','Na vlastním testovacím chatu ověř, že po zrušení odkaz obsah neotevře.','Každý zbývající odkaz má účel a otestované zrušení funguje.'],
+ FLOW:['Automatické odesílání','Kam odcházejí data?','Zkontroluj služby, které samy přenášejí soubory a zprávy.','Sepiš zdroj, příjemce, účel a vlastníka každého přenosu.','Prověř plánované úlohy, skripty, cloudové disky a možnost je zastavit.','Na neškodné kopii ověř cíl i upozornění při chybě.','Znáš skutečné cíle přenosů a chyba vyvolá upozornění.'],
+ LIST:['Ostatní účty','Doplň ostatní účty','Prohlédni předplatná, sociální sítě i méně používané služby.','Porovnej vlastní aplikace, správce hesel a přihlášení přes Google nebo Apple.','Zkontroluj zapomenuté služby, oprávnění kolegů a možnosti obnovy.','Před zrušením nepoužívaného účtu ověř zálohu a související přístupy.','Každý účet má vlastníka, způsob obnovy a termín další kontroly.'],
+ OSINT:['Veřejná stopa','Co o tobě najdou ostatní?','Prověř, co je dohledatelné pod tvým jménem a značkou.','Vyhledej své veřejné jméno, značku a přezdívky.','Zkontroluj soukromá čísla, adresy, fotky a polohy. Zbytečné údaje řeš nejprve u zdroje.','Po úpravě ověř výsledek bez přihlášení i ve vyhledávači.','Zveřejněné kontakty jsou záměrné a žádosti o odstranění máš pod kontrolou.'],
+ EXER:['Krizová zkouška','Nacvič ztrátu telefonu','Zjisti, co budeš dělat, když nebude dostupný hlavní telefon.','Bez skutečného mazání projdi ztrátu telefonu, napadení e-mailu a změnu platebních údajů.','Ověř, kdo zastaví odesílání a kdo může obnovit účet.','Změř, jak rychle najdeš náhradní přístup bez původního telefonu.','K obnově nepotřebuješ ztracené zařízení a víš, kdo řeší upozornění.'],
+ AUDIT:['Nezávislá kontrola','Nech opravy přezkoušet','Druhý člověk ověří důležité opravy bez přístupu k heslům.','Dohodni rozsah, oprávnění, termín a zacházení s důkazy.','Nezávislá osoba zopakuje důležité zkoušky a popíše rozdíly.','Zapiš výsledky, vyžádej potvrzení mimo aplikaci a ukonči dočasné přístupy.','Máš nezávislý záznam, výsledek oprav a potvrzené odebrání přístupu.']
+}
+const sections=[
+ ['Přihlášení','key','aqua',['PW','MFA','LIST','BANK']],
+ ['Přístupy','monitor','sky',['LOGIN','MAIL','OSINT']],
+ ['Zařízení a síť','wifi','purple',['BK','NET','MAC','APPLE','REMOTE']],
+ ['Data a weby','cloud','amber',['EX','DRIVE','BRIDGE','GIT','RELEASE','DOMAIN']],
+ ['AI a aplikace','spark','pink',['AISESS','AI','LINKS','FLOW']],
+ ['Zkoušky a audit','report','lime',['IR','EXER','AUDIT']]
+]
+const tips=[
+ ['bank','Cizí platba','Volej ihned bance. Použij číslo na kartě nebo přímo v aplikaci.','Zablokuj dotčené karty či přístupy podle pokynů banky. Nepotvrzuj neznámou výzvu.','Při probíhajícím podvodu v ČR volej 158. Nepřeváděj peníze na „bezpečný účet“.',['bank','police']],
+ ['key','Cizí přihlášení','Na jiném důvěryhodném zařízení nejdřív zajisti e-mail a vlastní možnost obnovy.','Změň ohrožená hesla. Odvolej cizí přístupy, klíče a relace. Zkontroluj pravidla pošty.','Zapni druhý faktor a později ověř, jestli se neznámá aktivita neopakuje.',['googlefix','oai','csession']],
+ ['phone','Ztracený telefon','Z jiného důvěryhodného zařízení telefon vyhledej a označ jako ztracený.','Kontaktuj operátora, banku a případného správce. Zabezpeč přístupy k účtům.','U Applu zařízení neodebírej z aplikace Najít. Neklikej na odkazy ve zprávách o údajném nalezení.',['applelost','appleid','stolen']],
+ ['cloud','Únik dat','Zastav sdílení i opětovné nahrávání. Zaznamenej čas, co se stalo a koho se to týká.','Při úniku klíče jej ihned zneplatni. Ověř dostupnost souborů, kopií i starých verzí bez přihlášení.','U osobních údajů prověř ohlašovací povinnost ihned. Jako zpracovatel informuj správce bez zbytečného odkladu.',['uoou','purge','results']]
+]
+
+
+const paths={
+ home:'M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm11 0h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zm11 0h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z',
+ target:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5m0 5 6-6m0 0V3l3-2v3h2l-2 2Z',
+ journal:'M5 19V5a2 2 0 0 1 2-2h12v18H7a2 2 0 1 1 0-4h12M9 7h6M9 11h4M3 7h3m-3 5h3',
+ sos:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 7l5 3m6 4 5 3M7 4l3 5m4 6 3 5M4 17l5-3m6-4 5-3m-3-3-3 5m-4 6-3 5',
+ save:'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+ upload:'M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+ more:'M5 12h.01M12 12h.01M19 12h.01',
+ bolt:'M13.5 2 4 14h7l-1 8 10-13h-8Z',
+ layers:'M12 2 2 7l10 5 10-5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+ help:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM9.4 9a2.7 2.7 0 1 1 3.9 2.5q-1.3.8-1.3 2M12 16.8h.01',
+ info:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 11v5m0-9h.01',
+ arrow:'M4 12h16m-6-6 6 6-6 6',chev:'M9 6l6 6-6 6',up:'M5 19 19 5M7 5h12v12',back:'M19 12H4m6 6-6-6 6-6',
+ lock:'M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2',
+ shield:'M12 2q-4 3-9 4 0 12 9 16 9-4 9-16-5-1-9-4ZM8 12l3 3 5-6',
+ key:'M21 8.5a5.5 5.5 0 0 1-7.5 5L10 17H7v3H3v-4l7.5-7.5A5.5 5.5 0 0 1 21 8.5ZM16 8h.02',
+ monitor:'M4 3.5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2v-10q0-2 2-2ZM12 18v3M8 21h8M8 11l2.5 2.5 5-6',
+ wifi:'M2 8q10-8 20 0M5 12q7-6 14 0M8 16q4-3 8 0M12 20h.01',
+ cloud:'M6 19a4.5 4.5 0 0 1 0-9 6.5 6.5 0 0 1 13-.5A5 5 0 0 1 18 19ZM9 13l2 2 4-4',
+ spark:'M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5',
+ report:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 14l3 3 5-6',
+ bank:'M2 8l10-6 10 6ZM5 11v6m5-6v6m4-6v6m5-6v6M3 21h18',
+ phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM11 18h2M10 5h4',
+ check:'M4 12l5 5L20 6',close:'M5 5l14 14m0-14L5 19',error:'M12 7v6m0 4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
+ clock:'M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
+ sliders:'M3 7h4m4 0h10m-18 10h10m4 0h4M7 4v6h4V4ZM13 14v6h4v-6Z',
+ people:'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2q0-4 5-4h6q5 0 5 4v2M18 5q5 3 0 6m2 4q2 1 2 4',
+ sound:'M4 9h4l5-5v16l-5-5H4ZM16 9q3 3 0 6m3-9q6 6 0 12',
+ off:'M4 9h4l5-5v16l-5-5H4ZM17 10l5 5m0-5-5 5',
+ trophy:'M6 3h12v5q0 7-6 7T6 8ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4m-5 2h10m-8 0q1-3 3-3t3 3',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
+ undo:'M9 3 3 9l6 6M4 9h11a6 6 0 0 1 0 12h-2',
+ flag:'M5 22V4q3-3 7-1t8 0v11q-3 2-7 0t-8 1'
+}
+function ico(key,size=20){
+ return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(key==='more'?4:1.85)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[key]+'"/></svg>'
+}
+const brand='<svg aria-hidden="true" width="38" height="42" viewBox="0 0 44 48" fill="none"><path fill="#59f3d9" d="M22 1 42 8v9l-6-3v-2L22 7 8 12v8L2 17V8Z"/><path fill="#47bdea" d="M2 20 9 23Q12 33 22 39V46Q4 36 2 20"/><path fill="#6ef9df" d="M42 20Q40 35 24 45v-7q8-6 10-12l-12 6-11-12v-6l11 9 10-8Z"/><path fill="#afedff" d="m22 13 5 3-5 4-5-4z"/></svg>'
+
+
+const day=86400000
+const cards=new Map(source.cards.map(c=>[c.id,c]))
+const keys=Object.keys(source.scope)
+const cats=sections.flatMap((s,i)=>s[3].map(id=>[id,i]))
+const area=id=>sections[cats.find(x=>x[0]===id)[1]]
+function blank(){
+ const code=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>x.toString(16).padStart(2,'0')).join('')
+ return {version:2,kind:'clean',code,ready:true,mode:'simple',scope:[...keys],events:[],steps:{}}
+}
+function validate(x,now=Date.now()){
+ const invalid=()=>{throw new Error('schema')}
+ if(!x||typeof x!=='object'||Array.isArray(x)||![1,2].includes(x.version)||x.kind!=='clean'||x.ready!==true||typeof x.code!=='string'||!/^[a-f0-9]{10}$/.test(x.code))invalid()
+ const v1=x.version===1
+ const fields=v1?'code,events,kind,ready,scope,version':'code,events,kind,mode,ready,scope,steps,version'
+ if(Object.keys(x).sort().join(',')!==fields||Object.keys(x).length!==(v1?6:8)||(!v1&&!['simple','full'].includes(x.mode))||
+ !Array.isArray(x.scope)||x.scope.some(s=>!keys.includes(s))||new Set(x.scope).size!==x.scope.length||!Array.isArray(x.events)||x.events.length>1500)invalid()
+ if(!v1&&(!x.steps||typeof x.steps!=='object'||Array.isArray(x.steps)||Object.entries(x.steps).some(([k,n])=>!cards.has(k)||!Number.isInteger(n)||n<1||n>7)))invalid()
+ let lastT=0,previous=new Map()
+ for(const e of x.events){
+  if(!Array.isArray(e)||e.length!==3||!cards.has(e[0])||!['fail','pass','review'].includes(e[1])||!Number.isSafeInteger(e[2])||e[2]<1500000000000||e[2]>now+300000||e[2]<lastT)invalid()
+  const c=cards.get(e[0]),prior=previous.get(e[0])
+  if(v1&&c.s!=='all'&&!x.scope.includes(c.s))invalid()
+  if(e[1]==='review'&&(!prior||prior[1]!=='pass'||e[2]-prior[2]>=day*c.days))invalid()
+  previous.set(e[0],e);lastT=e[2]
+ }
+ return {...x,version:2,mode:v1?'full':x.mode,steps:v1?{}:x.steps}
+}
+function eligible(state){
+ if(state.mode==='simple')return base.slice()
+ return cats.map(x=>x[0]).filter(id=>cards.get(id).s==='all'||state.scope.includes(cards.get(id).s))
+}
+function snapshot(s,now=Date.now()){
+ const active=eligible(s),logs=new Map(),status={}
+ for(const [id,type,time] of s.events){
+  if(type==='review')logs.get(id).review=time
+  else logs.set(id,{type,time,until:time+cards.get(id).days*day})
+ }
+ for(const id of cards.keys()){
+  const info=logs.get(id)
+  status[id]=!info?'todo':info.type==='fail'?'fail':info.until<=now?'late':'pass'
+ }
+ const groups=sections.map(([title,icon,color,ids])=>({title,icon,color,ids:ids.filter(id=>active.includes(id))})).filter(g=>g.ids.length)
+ const by=key=>active.filter(id=>status[id]===key)
+ const pass=by('pass'),fail=by('fail'),todo=by('todo'),late=by('late')
+ const focus=late.find(id=>s.steps[id])||late[0]||todo.find(id=>s.steps[id])||todo[0]||fail.slice().sort((a,b)=>logs.get(a).time-logs.get(b).time)[0]
+ const outside=[...logs.keys()].filter(id=>!active.includes(id)&&(status[id]==='fail'||status[id]==='late'))
+ return {active,groups,pass,fail,todo,late,status,logs,focus,outside,pct:Math.round(100*pass.length/active.length)}
+}
+function changed(s,id,type,now=Date.now()){
+ if(!eligible(s).includes(id)||type==='review'&&s.mode!=='full')throw new Error('scope')
+ const steps={...s.steps}
+ if(type!=='review')delete steps[id]
+ return validate({...s,steps,events:[...s.events,[id,type,now]]},now)
+}
+
+
+let state=blank(), snap=snapshot(state), tab='home', filter='all', query='', dirty=false, revision=0, voice=false, sound=null
+let timer,toastTimer,focusFrom,oldSnap,undoState,reading=0,stepsChanged=false
+const el=id=>document.getElementById(id)
+const header=el('header'),app=el('app'),dialog=el('dialog'),toast=el('toast')
+const num=n=>String(n).padStart(2,'0')
+const date=t=>new Date(t).toLocaleDateString('cs-CZ')
+const time=t=>new Date(t).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})
+const full=()=>state.mode==='full'
+const tabs={home:'Přehled',target:'Mise',journal:'Deník'}
+const labels={pass:'Splněno',fail:'K opravě',todo:'Čeká',late:'Zopakovat',review:'Přezkoušeno'}
+const signs={pass:'check',fail:'error',late:'clock',review:'people'}
+const lvl=id=>snap.groups.findIndex(g=>g.ids.includes(id))+1
+const nav=(id,name)=>'<button data-go="'+id+'" '+(tab===id?'aria-current="page"':'')+'>'+ico(id,18)+name+'</button>'
+const btn=(a,ic,t,cl='',label='')=>'<button class="'+cl+'" '+(label?'aria-label="'+label+'" ':'')+'data-act="'+a+'">'+(ic?ico(ic,18):'')+t+'</button>'
+const dot=(color='')=>'<span aria-hidden="true" class="led '+color+'"></span>'
+const moment=(t)=>date(t)+' · '+time(t)
+const question=(a,ic,label)=>'<button data-act="'+a+'" aria-label="'+label+'" class="square" title="'+label+'">'+ico(ic,19)+'</button>'
+const taskCount=n=>n===1?'1 mise':n>1&&n<5?n+' mise':n+' misí'
+function refreshHeader(){
+ header.innerHTML='<div class="wrap bar"><button class="brand" data-go="home" aria-label="Můj štít – přehled">'+brand+'<span>Můj štít</span></button><nav aria-label="Hlavní navigace">'+Object.entries(tabs).map(x=>nav(...x)).join('')+'</nav><div class="actions">'+btn('sos','sos','<span>Rychlá pomoc</span><b>SOS</b>','sos')+btn('save','save','<span>Uložit</span>'+(dirty?dot('amber'):''),'save mini','Uložit postup')+question('menu','more','Další možnosti')+'</div></div>'
+}
+function heading(){
+ return '<div class="topline"><h1 tabindex="-1" id="heading">'+({home:'Bezpečnostní mise',target:'Všechny mise',journal:'Deník misí'})[tab]+'</h1><div class="modes" role="group" aria-label="Režim plánu"><span class="switch '+(full()?'right':'')+'"></span>'+[['simple','bolt','Základní'],['full','layers','Plný režim']].map(([value,i,name])=>'<button data-mode="'+value+'" aria-pressed="'+(value===state.mode)+'">'+ico(i,17)+name+'</button>').join('')+'</div></div>'
+}
+const countSteps=id=>[1,2,4].filter(i=>(state.steps[id]||0)&i).length
+function vault(){
+ const total=snap.groups.length
+ const marks=snap.groups.map((g,i)=>{
+  if(!g.ids.every(id=>snap.status[id]==='pass'))return ''
+  const theta=(i-(total-1)/2)*(total>4 ? .216 : .28)
+  const x=269+Math.sin(theta)*181,y=189-Math.cos(theta)*154
+  return '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="19" fill="url(#flare)" opacity=".55"/><path d="M0-12 10-6V6L0 12 -10 6V-6Z" fill="#06253a" stroke="#fff1a4" stroke-width="1.6"/><path fill="#fff3a6" d="M0-8 2-2 8 0 2 2 0 8 -2 2 -8 0 -2-2Z"/></g>'
+ }).join('')
+ return el('art').innerHTML.replace('</svg>',marks+'</svg>')
+}
+function mission(){
+ const {focus:id,active,pass,status}=snap
+ const done=!id,repair=!done&&status[id]==='fail',repeat=!done&&status[id]==='late'
+ const name=done?(full()?'Plán je splněný':'Základ máš hotový'):copy[id][1]
+ const text=done?(full()?'V deníku najdeš termíny dalších kontrol. Nezapomeň si uložit postup.':'Máš splněno všech šest misí. V plném režimu si můžeš vybrat další oblasti.'):copy[id][2]
+ const progress=countSteps(id)
+ const tag=done?'Vše splněno':repair?'K opravě':repeat?'Zopakovat':progress?'Rozpracováno':'Aktuální mise'
+ const sub=progress?'<div class="partial">'+[1,2,4].map(n=>'<i class="'+(state.steps[id]&n?'lit':'')+'"></i>').join('')+'<span>'+progress+' ze 3 kroků</span></div>':''
+ const cta=done?(full()?'Otevřít deník':'Zkusit plný režim'):repair?'Vyřešit problém':repeat?'Zopakovat misi':pass.length||progress?'Pokračovat':'Začít misi'
+ return '<section class="mission panel '+(done?'allDone':'')+'"><div class="world" style="--power:'+(snap.pct*.0024).toFixed(3)+'">'+vault()+'</div><div class="pitch"><div class="eyebrow">'+(done?ico('trophy',17):dot(repair?'amber':''))+tag+(!done?'<i></i>'+num(active.indexOf(id)+1)+' / '+num(active.length):'')+'</div><h2>'+name+'</h2><p>'+text+'</p>'+sub+'<div class="row lead"><button class="primary" '+(done?(full()?'data-go="journal"':'data-mode="full"'):'data-task="'+id+'"')+'>'+cta+ico('arrow',21)+'</button>'+btn('help','help','Jak to funguje?','guide')+'</div></div></section>'
+}
+function gauge(){
+ const {pass,active,pct,fail,late,todo}=snap
+ const n=pass.length,total=active.length
+ const ticks=Array.from({length:84},(_,i)=>'<path d="M110 '+(i%7===0?2:5)+'V11" transform="rotate('+i*360/84+' 110 110)" stroke-width="'+(i%7===0?2.5:1.75)+'" stroke="'+(i<pct*84/100?'#6cfae1':(i%7===0?'#758eae':'#3e5373'))+'"/>').join('')
+ const prev=oldSnap?.pct??0
+ const legend=(name,count,code,col)=>'<button data-show="'+code+'"><span>'+dot(col)+name+'</span><strong>'+count+'</strong></button>'
+ return '<section class="progress panel"><div class="row spread"><h2>Můj postup</h2>'+question('score','info','Jak se počítá postup?')+'</div>'+
+ '<div class="gauge"><svg role="img" aria-label="Hotovo '+pct+' procent" viewBox="0 0 220 220" fill="none"><defs><linearGradient id="meter" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#519dff"/><stop offset=".44" stop-color="#35e5fa"/><stop offset="1" stop-color="#72ffd9"/></linearGradient></defs>'+ticks+
+ '<circle cx="110" cy="110" r="88" stroke="#253954" stroke-width="13"/><circle cx="110" cy="110" r="88" stroke="#112039" stroke-width="13.2" stroke-dasharray="1 9" pathLength="600" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="73" stroke="#2e4564"/>'+
+ '<circle class="meter" cx="110" cy="110" r="88" stroke="url(#meter)" stroke-width="13" stroke-linecap="round" transform="rotate(-90 110 110)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="'+(100-pct)+'" style="--before:'+(100-prev)+'"/>'+
+ '<g class="needle" style="--end:'+pct*3.6+'deg;--start:'+prev*3.6+'deg"><circle cx="110" cy="22" r="7" fill="#63ffdf" opacity=".22"/><circle cx="110" cy="22" r="4" fill="#92ffeb"/></g></svg><div class="score"><strong><span id="digits">'+pct+'</span><small>%</small></strong><span>'+n+' z '+total+' misí</span></div></div>'+
+ '<div class="legend">'+legend('Splněno',n,'pass','aqua')+legend('K opravě',fail.length,'fail','amber')+legend(late.length?'Zbývá':'Čeká',todo.length+late.length,'waiting','slate')+'</div></section>'
+}
+function symbol(id,focused=true){
+ const s=snap.status[id]
+ return '<span class="symbol '+s+(focused&&snap.focus===id?' current':'')+'">'+(signs[s]?ico(signs[s],s==='pass'?13:19):'')+'</span>'
+}
+function row(id,wide=false){
+ const s=snap.status[id],l=snap.logs.get(id),next=id===snap.focus&&s==='todo',group=area(id),c=cards.get(id)
+ const parts=countSteps(id)
+ const info=wide?(group[0]+' · '+(s==='pass'?'Znovu '+date(l.until):s==='late'?'Od '+date(l.until):s==='fail'?'Od '+date(l.time):['Dnes','Tento týden','Tento měsíc'][c.p])):''
+ return '<button class="task '+(next?'next ':'')+(wide?'wide':'')+'" data-task="'+id+'">'+symbol(id)+'<span class="caption"><strong>'+copy[id][0]+'</strong>'+(wide?'<small>'+info+'</small>':'')+'</span><span class="tag '+s+(wide||parts||s==='fail'||s==='late'?'':' sr')+'">'+(parts&&s==='todo'?parts+' ze 3 kroků':l?.review&&s==='pass'?'Přezkoušeno':labels[s])+'</span>'+ico('chev',16)+'</button>'
+}
+function levelIcon(icon){
+ return '<div class="emblem"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" opacity=".14" d="M32 1 59 16V48L32 63 5 48V16Z"/><path stroke="currentColor" fill="none" stroke-opacity=".6" stroke-width="1.25" d="M32 2 58 17V47L32 62 6 47V17Z"/><path fill="currentColor" opacity=".4" d="M6 17 32 2 58 17 32 6Z"/><path d="M10 20 32 7 54 20V43L32 56 10 43Z" fill="#081426" opacity=".49"/><path d="M6 47 32 62 58 47 32 55Z" fill="currentColor" opacity=".32"/></svg>'+ico(icon,28)+'</div>'
+}
+function level(g,i){
+ const n=g.ids.filter(id=>snap.status[id]==='pass').length,pct=Math.round(n*100/g.ids.length)
+ return '<section class="panel level '+g.color+(pct===100?' earned':'')+'"><div class="row levelTitle">'+levelIcon(pct===100?'trophy':g.icon)+'<div><div class="mono">Úroveň '+num(i+1)+'</div><h3>'+g.title+'</h3></div><strong>'+pct+'<small> %</small></strong></div>'+
+ '<div class="bars" aria-hidden="true">'+g.ids.map(id=>'<i class="'+snap.status[id]+'"></i>').join('')+'</div><div class="rows">'+g.ids.map(id=>row(id)).join('')+'</div></section>'
+}
+function board(){
+ return '<div class="heroes">'+mission()+gauge()+'</div><div class="mapTitle row spread"><h2>Mapa misí</h2>'+(full()?btn('scope','sliders','Upravit oblasti','mapbtn'):'<button data-go="target" class="mapbtn">Všechny mise '+ico('arrow',18)+'</button>')+'</div><div class="levels">'+snap.groups.map(level).join('')+'</div>'
+}
+const filters={all:'Vše',waiting:'Čeká',fail:'K opravě',late:'Zopakovat',pass:'Splněno'}
+function selectIds(key){
+ return snap.active.filter(id=>key==='all'||(key==='waiting'?['todo','late'].includes(snap.status[id]):key===snap.status[id]))
+}
+const fold=t=>t.toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
+function filtered(){
+ const ids=selectIds(filter).filter(id=>fold([area(id)[0],...copy[id],...cards.get(id).links.map(k=>source.links[k][0])].join(' ')).includes(fold(query)))
+ return ids.map(id=>row(id,true)).join('')||'<div class="empty">'+ico('search',30)+'<h3>Tady žádné mise nejsou</h3>'+btn('clear',null,'Zobrazit všechny mise','mini')+'</div>'
+}
+function catalog(){
+ return '<div class="panel listPanel"><div class="tools row"><label class="search">'+ico('search',18)+'<input type="search" autocomplete="off" maxlength="80" id="query" placeholder="Hledej misi…" aria-label="Hledej misi"></label>'+(full()?btn('scope','sliders','Upravit oblasti','mini'):'<button class="mini" data-mode="full">'+ico('layers',18)+'Další mise v plném režimu</button>')+'</div><div class="filters">'+Object.keys(filters).filter(k=>k!=='late'||snap.late.length||filter==='late').map(k=>'<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+filters[k]+' <b>'+selectIds(k).length+'</b></button>').join('')+'</div><div id="results">'+filtered()+'</div></div>'
+}
+function journal(){
+ const active=snap.active, events=state.events.slice().reverse().filter(e=>active.includes(e[0]))
+ const upcoming=snap.pass.slice().sort((a,b)=>snap.logs.get(a).until-snap.logs.get(b).until)
+ const todo=[...snap.fail,...snap.late,...upcoming]
+ return '<div class="journal"><section class="panel listPanel"><div class="row spread"><h2>Historie</h2>'+btn('file','upload','Načíst plán','mini')+'</div>'+
+ (events.length?'<div class="entries">'+events.map(([id,type,t])=>'<button class="entry" data-task="'+id+'"><span class="symbol '+type+'">'+ico(signs[type],type==='pass'?13:18)+'</span><span class="caption"><strong>'+copy[id][0]+'</strong><small>'+moment(t)+'</small></span><span class="tag '+type+'">'+labels[type]+'</span>'+ico('chev',16)+'</button>').join('')+'</div>':'<div class="empty">'+ico('journal',38)+'<h3>Zatím je tu prázdno</h3><p>Výsledek první mise se objeví tady.</p><button class="primary" data-task="'+snap.focus+'">Začít misi '+ico('arrow')+'</button></div>')+'</section>'+
+ '<div class="side"><section class="panel"><h2>Další kontroly</h2>'+(todo.length?todo.map(id=>'<button class="again" data-task="'+id+'">'+copy[id][0]+'<small class="tag '+snap.status[id]+'">'+(snap.status[id]==='pass'?date(snap.logs.get(id).until):labels[snap.status[id]])+'</small></button>').join(''):'<p>Po splnění mise ti ukážu, kdy ji znovu zkontrolovat.</p>')+'</section><section class="panel"><h2>'+(full()?'Pro auditora':'Moje výsledky')+'</h2><p>'+(full()?'Záznam druhé kontroly přidáš v detailu splněné mise. Osobní údaje ani důkazy sem nevkládej.':'Ulož si postup do souboru a příště ho načti. Pro přezkoušení druhou osobou zapni plný režim.')+'</p>'+(full()?btn('audit','report','Přehled pro audit','mini'):btn('save','save','Uložit postup','mini'))+'</section></div></div>'
+}
+
+
+let reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+function note(t,kind='pass'){
+ clearTimeout(toastTimer)
+ toast.innerHTML=ico(signs[kind]||'info',20)+'<span>'+t+'</span>'
+ toast.className=kind+' visible'
+ toastTimer=setTimeout(()=>toast.classList.remove('visible'),4400)
+}
+function ping(ok=true){
+ if(!voice||!window.AudioContext)return
+ try{
+  sound=sound||new AudioContext()
+  if(sound.state==='suspended')sound.resume().catch(()=>{})
+  const t=sound.currentTime
+  for(const [i,tone] of (ok?[523.25,659.26,783.99]:[392,329.63]).entries()){
+   const osc=sound.createOscillator(),gain=sound.createGain(),start=t+i*.105
+   osc.frequency.value=tone
+   gain.gain.setValueAtTime(.0001,start)
+   gain.gain.exponentialRampToValueAtTime(.045,start+.018)
+   gain.gain.exponentialRampToValueAtTime(.0001,start+.47)
+   osc.connect(gain);gain.connect(sound.destination)
+   osc.start(start);osc.stop(start+.5)
+  }
+ }catch{}
+}
+function render(){
+ stepsChanged=false;oldSnap=snap;snap=snapshot(state)
+ clearTimeout(timer)
+ const near=snap.pass.map(id=>snap.logs.get(id).until-Date.now())
+ if(near.length)timer=setTimeout(()=>{if(!dialog.open)render()},Math.min(2147000000,Math.max(500,Math.min(...near)+200)))
+ document.documentElement.classList.toggle('still',reduce)
+ refreshHeader()
+ const warn=snap.outside.length?'<button class="warning" data-act="outside">'+ico('error',18)+'Mimo tento výběr zbývá vyřešit '+snap.outside.length+' '+(snap.outside.length===1?'kontrolu':snap.outside.length<5?'kontroly':'kontrol')+ico('chev',16)+'</button>':''
+ app.innerHTML=heading()+warn+'<div class="page">'+(tab==='home'?board():tab==='target'?catalog():journal())+'</div><footer><div>'+ico('lock',15)+'<span>Výsledky zůstávají u tebe. Před zavřením si ulož postup.</span></div>'+btn('file','upload','Načíst plán')+'</footer>'
+ if(tab==='target')el('query').value=query
+ if(tab==='home'&&oldSnap.pct!==snap.pct&&!reduce){
+  const node=el('digits'),from=oldSnap.pct,to=snap.pct,start=performance.now()
+  const run=t=>{const p=Math.min(1,Math.max(0,(t-start)/760));node.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1&&node.isConnected)requestAnimationFrame(run)}
+  requestAnimationFrame(run)
+ }
+}
+function go(where,key='all'){
+ closeModal(false);tab=where;filter=key;query='';render();window.scrollTo(0,0);el('heading').focus({preventScroll:true})
+}
+function setMode(mode){
+ if(state.mode===mode)return
+ state={...state,mode};revision++
+ go('home')
+}
+function modal(title,body,foot='',sub='',extra=''){
+ const opening=!dialog.open
+ if(opening)focusFrom=document.activeElement
+ dialog.className=extra
+ dialog.innerHTML='<div class="dhead"><div>'+(sub?'<div class="mono">'+sub+'</div>':'')+'<h2 id="modalTitle" tabindex="-1">'+title+'</h2></div>'+question('close','close','Zavřít')+'</div><div class="dbody">'+body+'</div>'+(foot?'<div class="dfoot">'+foot+'</div>':'')
+ if(opening)dialog.showModal()
+ dialog.scrollTop=0;el('modalTitle').focus({preventScroll:true})
+}
+function closeModal(restore=true){
+ if(!dialog.open)return
+ dialog.close()
+ if(stepsChanged)render()
+ if(restore){
+  const from=focusFrom?.isConnected?focusFrom:focusFrom?.dataset?.task?document.querySelector('[data-task="'+focusFrom.dataset.task+'"]'):null
+  ;(from||el('heading')).focus({preventScroll:true})
+ }
+ if(snap.pass.some(id=>snap.logs.get(id).until<=Date.now()))render()
+}
+const links=keys=>'<div class="links">'+keys.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+source.links[k][1]+'">'+source.links[k][0]+ico('up',13)+'</a>').join('')+'</div>'
+const how=lines=>'<ol class="how">'+lines.map(t=>'<li>'+t+'</li>').join('')+'</ol>'
+const option=(a,i,name,detail='')=>'<button class="option" data-act="'+a+'">'+ico(i,21)+'<span>'+name+(detail?'<small>'+detail+'</small>':'')+'</span>'+ico('chev',17)+'</button>'
+function menu(){
+ modal('Možnosti',option('file','upload','Načíst plán','Pokračuj z uloženého souboru.')+option('save','save','Uložit postup','Stáhneš soukromý soubor s výsledky.')+
+ (full()?option('scope','sliders','Upravit oblasti','Vyber zařízení a služby.'):option('full','layers','Přejít do plného režimu','Až 25 misí a přezkoušení pro auditora.'))+
+ option('help','help','Jak to funguje?')+option('voice',voice?'sound':'off','Zvuky misí',voice?'Zapnuto':'Vypnuto')+
+ option('motion','spark','Animace',reduce?'Vypnuto':'Zapnuto')+option('new','people','Nový plán pro dalšího člověka')+
+ '<p class="fine">Plán '+state.code.toUpperCase()+' · '+(dirty?'Neuložené změny':'Pouze v tomto okně')+'</p>')
+}
+function help(){
+ modal('Jak to funguje?',how(['Vyber si misi. Začni první, nebo rovnou otevři to, co tě zajímá.','Proveď tři kroky u své služby nebo na zařízení. Po návratu sem je odškrtni a potvrď výsledek.','Před zavřením zvol Uložit. Příště vyber Načíst plán a otevři svůj soubor.'])+
+ '<div class="callout">'+ico('shield',22)+'<p>Aplikace sama neprochází účty ani zařízení. Nikdy sem nezadávej hesla ani kódy.</p></div>'+
+ '<p>Každý používá vlastní plán. Cizí účty kontroluj jen se souhlasem vlastníka. Odkazy otevřou vybraného poskytovatele v nové kartě.</p>'+
+ '<p>Postup se sám neukládá. Soubor s výsledky není šifrovaný. Ulož ho do chráněného úložiště. Dalšímu člověku pošli jen odkaz na čistou stránku.</p>',
+ btn('close','check','Rozumím','primary'))
+}
+function scope(){
+ const list=keys.map(k=>'<label class="choice"><input class="pick" value="'+k+'" type="checkbox" '+(state.scope.includes(k)?'checked':'')+'><span>'+source.scope[k]+'</span></label>').join('')
+ modal('Co používáš?','<p>Vyber oblasti pro plný režim. Deset společných misí zůstane. Odškrtnutím o své výsledky nepřijdeš.</p>'+list,
+ btn('selectall',null,'Vybrat vše','mini')+btn('apply','check','<span id="applyText">Zobrazit mise</span>','primary'))
+ updateScope()
+}
+function chosen(){return Array.from(dialog.querySelectorAll('.pick:checked'),x=>x.value)}
+function updateScope(){el('applyText').textContent='Zobrazit '+taskCount(eligible({...state,mode:'full',scope:chosen()}).length)}
+function game(id){
+ if(!snap.active.includes(id))return
+ const c=cards.get(id),a=copy[id],g=area(id),s=snap.status[id],l=snap.logs.get(id)
+ const summary=l?'<div class="resultLine"><b class="tag '+s+'">'+labels[s]+'</b>'+date(l.time)+(s==='pass'?' · Znovu '+date(l.until):'')+'</div>':''
+ const steps=a.slice(3,6).map((text,i)=>'<label class="step"><input type="checkbox" data-step="'+i+'" data-id="'+id+'" '+((state.steps[id]||0)&(1<<i)?'checked':'')+'><span class="stepN">'+(i+1)+ico('check',18)+'</span><span>'+text+'</span></label>').join('')
+ const expert=full()?'<details><summary>Podrobný postup a zkouška</summary><p>'+c.do+'</p><h4>Jak výsledek ověřit</h4><p>'+c.test+'</p><small>'+c.who+' · Opakuj po '+c.days+' dnech</small></details>':''
+ const review=full()&&s==='pass'?(l.review?'<div class="fine">Přezkoušeno druhou osobou · '+moment(l.review)+'</div>':'<button class="reviewBtn" data-review="'+id+'">'+ico('people',18)+'Zapsat ověření druhou osobou '+ico('chev',15)+'</button>'):''
+ const foot='<button class="mini fix" data-fail="'+id+'">'+ico('flag',17)+'K opravě</button><button class="primary" data-pass="'+id+'" disabled>'+ico('check',19)+'Mám ověřeno</button>'
+ modal(a[1],summary+'<div class="stepTitle">Odškrtni tři kroky <b id="steps"></b></div><div class="steps">'+steps+'</div>'+links(c.links)+'<div class="callout">'+ico('target',22)+'<div><b>Cíl mise</b><p>'+a[6]+'</p></div></div>'+review+expert,foot,'Úroveň '+num(lvl(id))+' · '+g[0],g[2]+' game')
+ syncSteps()
+}
+function syncSteps(){
+ const n=dialog.querySelectorAll('.step input:checked').length
+ el('steps').textContent=n+' / 3'
+ dialog.querySelector('[data-pass]').disabled=n!==3
+}
+function review(id){
+ modal('Druhá kontrola','<h3>'+copy[id][0]+'</h3><p>Potvrď, jen pokud kontrolu právě nezávisle zopakoval někdo jiný než autor opravy. Podepsaný důkaz si uložte samostatně. Aplikace totožnost neověřuje.</p><div class="callout">'+ico('target',22)+'<p>'+copy[id][6]+'</p></div><p>Při problému zvol K opravě. Přezkoušení neposouvá původní termín další kontroly.</p>',
+ '<button class="mini fix" data-fail="'+id+'">K opravě</button><button class="primary" data-verify="'+id+'">Potvrdit přezkoušení</button>')
 }
 function sos(){
- app.innerHTML='<section class="notice"><h2>Při neznámé platbě nejdřív volej banku.</h2><p>Použij ověřené číslo v aplikaci nebo na kartě a jiné důvěryhodné zařízení. Nepotvrzuj neznámý pokyn. V ČR při probíhajícím podvodu volej 158. Nesděluj kódy a neposílej peníze na údajný bezpečný účet.</p>'+external(['bank'])+'</section><div class="grid">'+[
- ['Neznámé přihlášení','Na jiném čistém zařízení nejdřív ověř vlastní přístup k obnově e-mailu a telefonu. Zaznamenej čas. Odvolej cizí klíče, relace a aplikace, změň kompromitovaná hesla, znovu prověř filtry. U AI zkontroluj klíče pro automatizace i účtování.',['googlefix','oai','csession']],
- ['Data na veřejném webu','Omez sdílení na zdroji i nasazení. Pozastav další nahrávání. Zaznamenej čas, vlastníka, otisk a okruh dat. Ověř přístup bez přihlášení po době mezipaměti. Při úniku tajemství je zneplatni. Ověř staré verze, vyhledávače a kopie.',['purge','results']],
- ['Ztráta telefonu nebo napadení zařízení','Při podezření na aktivní ovládání odpoj zařízení od sítě. Nepřipojuj zálohy. Z jiného zařízení použij Najít a režim ztráty, kontaktuj operátora, banku a správce. Ztracené zařízení neodebírej bez rozmyslu z účtu Apple. Nemaž důkazy.',['appleid','stolen']],
- ['Osobní údaje a odpovědnost','Při možné expozici údajů záznam založ hned. Role správce a zpracovatele se liší. Správce posuzuje rizika a případné ohlášení bez zbytečného odkladu, pokud možno do 72 hodin od zjištění. Zpracovatel informuje správce bez zbytečného odkladu.',['uoou']]
- ].map(x=>'<section class="panel"><h3>'+x[0]+'</h3>'+x[1]+external(x[2])+'</section>').join('')+'</div>';
+ modal('Rychlá pomoc','<p>Vyber, co se stalo. Pokud je ohrožený i přístroj, použij jiný důvěryhodný telefon nebo počítač.</p>'+tips.map((a,i)=>option('tip'+i,a[0],a[1])).join('')+'<p class="fine">U firemního účtu ihned informuj správce bezpečnou cestou. Uchovej záznamy o události.</p>','','Řeším problém','urgent')
+}
+function incident(i){
+ const a=tips[i]
+ modal(a[1],how(a.slice(2,5))+links(a[5]),btn('sos','back','Zpět','mini')+btn('close','check','Rozumím','primary'),'Rychlá pomoc','urgent')
+}
+function mark(id,type){
+ if(type==='pass'&&state.steps[id]!==7)return
+ const prev=state
+ try{
+  state=changed(state,id,type)
+ }catch{
+  modal('Záznam nelze přidat','<p>Zkontroluj čas zařízení, platnost mise a limit 1 500 záznamů na plán. Uložené výsledky zůstaly zachované.</p>',btn('close',null,'Zavřít','mini'));return
+ }
+ undoState={state:prev,dirty};dirty=true;revision++
+ render()
+ const ok=type!=='fail',done=snap.pct===100,level=snap.groups.find(g=>g.ids.includes(id))
+ const award=type==='pass'&&oldSnap.status[id]!=='pass'&&level.ids.every(k=>snap.status[k]==='pass')
+ const title=type==='review'?'Přezkoušení zapsáno':!ok?'Zapsáno k opravě':done?'Všechny mise splněny!':award?'Úroveň splněna!':'Mise splněna!'
+ const subtitle=type==='review'?'Přezkoušení je v deníku.':ok?(award?level.title+' · 100 %':copy[id][0]+' · Splněno'):'K misi se můžeš vrátit z přehledu. Vyřeš ji co nejdřív.'
+ const next=snap.focus&&snap.focus!==id&&type!=='review'?'<button class="primary" data-task="'+snap.focus+'">Další mise '+ico('arrow',18)+'</button>':btn('save','save','Uložit postup','primary')
+ const recapActions='<div class="recapActions">'+btn('undo','undo','Vrátit zápis','guide')+(next.includes('data-task')?btn('save','save','Uložit postup','guide'):'')+'</div>'
+ const deco=ok?Array.from({length:16},(_,i)=>'<i style="--r:'+i*22.5+'deg;--d:'+i%3*.045+'s"></i>').join(''):''
+ modal(title,'<div class="recap"><div class="medal '+(ok?'aqua':'amber')+'">'+deco+ico(award?'trophy':ok?'check':'flag',39)+'</div><h3>'+subtitle+'</h3><p>Postup '+snap.pct+' % · '+snap.pass.length+' z '+snap.active.length+' misí</p><div class="xp"><i style="--from:'+oldSnap.pct+'%;--to:'+snap.pct+'%"></i></div>'+recapActions+'</div>',btn('home','home','Přehled','mini')+next,'','win')
+ ping(ok)
 }
 
-function jump(where){
- if(!Object.hasOwn(nav,where)||(!state.ready&&['test','plan'].includes(where)))return;
- view=where;filter='';group='';opened='';draw();window.scrollTo(0,0);
+
+let pending=null
+function download(name,data,type){
+ const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}))
+ const a=document.createElement('a')
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),20000)
+}
+function save(){
+ try{
+  validate(state)
+  download('mise-'+state.code+'.json',JSON.stringify(state),'application/json')
+  dirty=false;refreshHeader()
+  closeModal()
+  note('Zkontroluj stažený soubor. Výsledky nejsou šifrované, ulož je do soukromí.')
+ }catch{modal('Uložení se nezdařilo','<p>Zkontroluj čas zařízení a oprávnění ke stahování. Plán je stále otevřený.</p>')}
+}
+function report(){
+ const text=['PŘEHLED K NEZÁVISLÉ KONTROLE',moment(Date.now()),'Rozsah odpovídá aktuálnímu výběru v plném režimu.','Záznamy účastníka bez ověření identity nebo podpisu.','Soukromý dokument. Sdílej pouze s pověřenou osobou.','','Postup '+snap.pass.length+' / '+snap.active.length+' ('+snap.pct+' %)','']
+ for(const id of snap.active){
+  const c=cards.get(id),l=snap.logs.get(id)
+  text.push(id+'  '+copy[id][0]+'  ·  '+labels[snap.status[id]],'Role – '+c.who,'Cíl – '+copy[id][6])
+  if(l){
+   text.push('Kontrola – '+moment(l.time))
+   if(l.type==='pass')text.push('Zopakovat – '+date(l.until),'Druhá kontrola – '+(l.review?moment(l.review):'bez záznamu'))
+  }
+  text.push('')
+ }
+ text.push('Historie ve zvoleném rozsahu')
+ for(const [id,type,t] of state.events)if(snap.active.includes(id))text.push(moment(t)+'  '+id+'  '+labels[type])
+ return text.join('\n')
+}
+function restore(){
+ if(!pending)return
+ state=pending;pending=null;undoState=null;revision++;dirty=false;go('home')
+ note('Načten vlastní plán '+state.code.toUpperCase()+'.')
+}
+async function load(file){
+ if(!file)return
+ const token=++reading,rev=revision
+ pending=null
+ modal('Načítám plán','<div class="loader" role="status"></div><p>Ověřuji formát souboru v tomto zařízení.</p>')
+ try{
+  if(file.size>150000)throw Error()
+  const x=validate(JSON.parse(await file.text()))
+  if(token!==reading||!dialog.open||revision!==rev)return
+  pending=x
+  if(dirty||state.events.length||Object.keys(state.steps).length){
+   const same=x.code===state.code
+   const info=same?'Vybraný soubor nahradí aktuální stav plánu '+state.code.toUpperCase()+'.':'Načteš plán '+x.code.toUpperCase()+' místo současného '+state.code.toUpperCase()+'.'
+   modal(same?'Nahradit postup ze souboru?':'Otevřít jiný plán?','<p>'+info+' Výsledky se nespojí. Neuložený postup by se ztratil.</p>',btn('close',null,'Zrušit','mini')+btn('replace','upload','Načíst plán','primary'))
+  }else restore()
+ }catch{
+  if(token!==reading||!dialog.open||revision!==rev)return
+  modal('Soubor se nepodařilo načíst','<p>Vyber soubor JSON z čistého plánu. Soukromý audit ani poškozený soubor tu otevřít nelze. Současný plán zůstal beze změny.</p>',btn('file','upload','Vybrat jiný soubor','primary'))
+ }
+}
+const actions={
+ close:()=>{reading++;pending=null;closeModal()},menu,save,help,scope,sos,home:()=>go('home'),full:()=>setMode('full'),
+ file:()=>el('file').click(), replace:restore,
+ selectall:()=>{for(const ck of dialog.querySelectorAll('.pick'))ck.checked=true;updateScope()},
+ apply:()=>{state={...state,mode:'full',scope:chosen()};dirty=true;revision++;go(tab==='journal'?'home':tab)},
+ clear:()=>go('target'),
+ outside:()=>modal('Mimo aktuální výběr','<p>Tyto mise se do zobrazených procent nepočítají. Po otevření přidáš jejich oblasti do plného režimu.</p>'+snap.outside.map(id=>'<p class="row spread">'+copy[id][0]+'<b class="tag '+snap.status[id]+'">'+labels[snap.status[id]]+'</b></p>').join(''),btn('include','layers','Přidat a zobrazit','primary')),
+ include:()=>{state={...state,mode:'full',scope:keys.filter(k=>state.scope.includes(k)||snap.outside.some(id=>cards.get(id).s===k))};revision++;dirty=true;go('target',snap.outside.some(id=>snap.status[id]==='fail')?'fail':'late')},
+ score:()=>modal('Co ukazují procenta?','<p>Splněno máš '+snap.pass.length+' z '+snap.active.length+' vybraných misí. Každá se počítá jednou. Když změníš režim nebo oblasti, změní se počet započítaných misí.</p><p>Při problému zvol K opravě. Po uplynutí intervalu se mise vrátí mezi čekající. Přezkoušení druhou osobou ti nepřidává body.</p><div class="callout">'+ico('info',22)+'<p>Procenta měří splněné kontroly. Ani 100 % nezaručuje bezpečnost. Účty a zařízení si ověřuješ přímo u služby.</p></div>',btn('close',null,'Rozumím','primary')),
+ voice:()=>{voice=!voice;if(voice)ping();menu()},
+ motion:()=>{reduce=!reduce;document.documentElement.classList.toggle('still',reduce);menu()},
+ new:()=>modal('Začít s čistým plánem?','<p>Nový člověk dostane prázdný plán. Záznamy z tohoto okna zmizí. Soubory, které už máš uložené na zařízení, zůstanou.</p><p>Pro sdílení úplně stačí poslat odkaz na stránku. Soubor s výsledky si ponech u sebe.</p>',btn('close',null,'Zrušit','mini')+btn('reset','people','Nový plán','primary')),
+ reset:()=>{state=blank();dirty=false;pending=null;undoState=null;revision++;oldSnap=snap=snapshot(state);go('home');note('Nový čistý plán je připravený.')},
+ undo:()=>{if(!undoState)return;state=undoState.state;dirty=undoState.dirty;undoState=null;revision++;closeModal(false);render();note('Poslední zápis byl vrácen.')},
+ audit:()=>modal('Přehled pro auditora','<p>Textový soubor obsahuje aktuálně vybrané mise, role, cíle, výsledky, čas kontrol a další termíny. Identitu ani podpis neobsahuje. Vynechané oblasti nejsou součástí výpisu.</p><p>Přehled je soukromý a není šifrovaný. Před předáním ověř, kdo jej smí vidět. Aplikace sama nic neposílá.</p>',btn('close',null,'Zrušit','mini')+btn('export','save','Stáhnout TXT','primary')),
+ export:()=>{if(!full())return;try{download('prehled-kontrol.txt',report(),'text/plain');closeModal();note('Ověř stažený přehled ve složce se soubory.')}catch{modal('Stažení se nezdařilo','<p>Zkontroluj oprávnění pro stahování.</p>')}}
 }
 document.addEventListener('click',e=>{
- let b=e.target.closest('button');if(!b||b.disabled)return;
- if(b.dataset.go)jump(b.dataset.go);
- if(b.dataset.event)record(b.dataset.key,b.dataset.event);
- if(b.dataset.open){opened=b.dataset.open;group='';filter='';plan();q('item-'+opened)?.scrollIntoView({block:'start'});q('item-'+opened)?.querySelector('summary').focus({preventScroll:true})}
-});
-function download(filename,content,type){
- let url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)
-}
-function validate(x){
- const invalid=()=>{throw new Error('schema')};
- if(!x||Object.keys(x).sort().join(',')!=='code,events,kind,ready,scope,version'||x.version!==1||x.kind!==(personal?'local':'clean')||x.ready!==true||typeof x.code!=='string'||!/^[0-9a-f]{10}$/.test(x.code)||!Array.isArray(x.scope)||x.scope.some(s=>!keys.includes(s))||new Set(x.scope).size!==x.scope.length||personal&&x.scope.length!==keys.length||!Array.isArray(x.events)||x.events.length>1500)invalid();
- let lastT=0,prev=new Map();
- for(let e of x.events){
-  if(!Array.isArray(e)||e.length!==3||!cardMap.has(e[0])||!['fail','pass','review'].includes(e[1])||!Number.isSafeInteger(e[2])||e[2]<1500000000000||e[2]>now()+300000||e[2]<lastT)invalid();
-  let c=cardMap.get(e[0]),b=prev.get(e[0]);
-  if((c.s!=='all'&&!x.scope.includes(c.s))||(e[1]==='review'&&(!b||b[1]!=='pass'||e[2]-b[2]>=DAY*c.days)))invalid();
-  prev.set(e[0],e);lastT=e[2];
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ const d=b.dataset
+ if(d.act){
+  if(/^tip[0-3]$/.test(d.act))incident(Number(d.act[3]))
+  else if(Object.hasOwn(actions,d.act))actions[d.act]()
+ }else if(d.go)go(d.go)
+ else if(d.mode)setMode(d.mode)
+ else if(d.task)game(d.task)
+ else if(d.show)go('target',d.show)
+ else if(d.filter){
+  filter=d.filter
+  document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter===filter)))
+  el('results').innerHTML=filtered()
  }
- return x
-}
-q('save').onclick=()=>{if(!state.ready)return;try{validate(state);download('kontroly-'+state.code+'.json',JSON.stringify(state),'application/json');dirty=false;info('Požadavek na stažení byl předán prohlížeči. Ověř soubor v umístění pro stažené soubory a chraň ho jako soukromý.')}catch{info('Stav nelze zapsat. Ověř čas zařízení a počet záznamů.',true)}};
-q('load').onclick=()=>q('file').click();
-q('file').onchange=async e=>{
- let f=e.target.files[0];e.target.value='';if(!f)return;let r=rev;
- try{
-  if(f.size>150000)throw Error();
-  let x=validate(JSON.parse(await f.text()));
-  if(r!==rev)throw Error();
-  if((dirty||state.events.length||state.ready&&state.code!==x.code)&&!confirm('Nahradit otevřený stav profilem '+x.code.toUpperCase()+'? Předem ověř, že soubor patří správné osobě.'))return;
-  state=x;rev++;dirty=false;jump('plan');info('Načten profil '+state.code.toUpperCase()+'. Záznamy se neslučují.')
- }catch{info('Soubor nebyl přijat. Ověř verzi, typ profilu, velikost a obsah. Otevřený stav zůstal zachovaný.',true)}
-};
-window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+ else if(d.pass)mark(d.pass,'pass')
+ else if(d.fail)mark(d.fail,'fail')
+ else if(d.review)review(d.review)
+ else if(d.verify)mark(d.verify,'review')
+})
+document.addEventListener('change',e=>{
+ const input=e.target
+ if(input.matches('.pick'))updateScope()
+ if(input.matches('.step input')){
+  const {step,id}=input.dataset,mask=1<<Number(step)
+  const n=state.steps[id]||0
+  state.steps[id]=input.checked?n|mask:n&~mask
+  if(!state.steps[id])delete state.steps[id]
+  revision++;dirty=true;stepsChanged=true;syncSteps();refreshHeader()
+ }
+ if(input.id==='file'){
+  const file=input.files[0];input.value='';load(file)
+ }
+})
+document.addEventListener('input',e=>{if(e.target.id==='query'){query=e.target.value;el('results').innerHTML=filtered()}})
+dialog.addEventListener('cancel',e=>{e.preventDefault();actions.close()})
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)actions.close()}})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dialog.open&&snap.pass.some(id=>snap.logs.get(id).until<=Date.now()))render()})
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}})
+render()
+el('boot').classList.add('ready')
 
-draw();</script></body></html>
+</script>
+</body></html>
